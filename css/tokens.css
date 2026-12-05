@@ -1,6 +1,6 @@
 /*
  * デザイントークン（DESIGN.md 1 章）。アプリは styles.css の先頭で読み、
- * 標準テーマのアクセントとドメインの色だけを [data-theme] で上書き・追加する（:root では書かない。DESIGN.md 1.8）
+ * 標準テーマの主の色（--primary）とドメインの色だけを [data-theme] で上書き・追加する（:root では書かない。DESIGN.md 1.8）
  */
 
 /* ---- テーマによらないもの ---- */
@@ -31,9 +31,11 @@
   --space-8: 32px;
   --gutter: 16px;
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
   --radius-full: 999px;
 
   --duration-fast: 120ms;
@@ -49,41 +51,59 @@
 :root:not([data-theme]),
 [data-theme="default-light"] {
   color-scheme: light;
-  --bg: #f7f6f2;
-  --bg-raised: #ffffff;
-  --bg-sunken: #efede7;
-  --bg-hover: #ecebe5;
-  --bg-selected: #e2dfd6;
-  --fg: #1f2328;
-  --fg-muted: #5f6672;
-  --fg-faint: #9ca3af;
+  --background: #f7f6f2;
+  --foreground: #1f2328;
+  --card: #ffffff;
+  --card-foreground: #1f2328;
+  --popover: #ffffff;
+  --popover-foreground: #1f2328;
+  --primary: #2f5d8a;
+  --primary-foreground: #ffffff;
+  --secondary: #ecebe5;
+  --secondary-foreground: #1f2328;
+  --muted: #efede7;
+  --muted-foreground: #5f6672;
+  --accent: #ecebe5;
+  --accent-foreground: #1f2328;
+  --destructive: #c92a2a;
   --border: #dcdad3;
-  --accent: #2f5d8a;
-  --accent-fg: #ffffff;
-  --danger: #c92a2a;
-  --danger-fg: #ffffff;
-  --success: #2b8a3e;
+  --input: #dcdad3;
+  --ring: #2f5d8a;
   --warning: #d9480f;
+  --warning-foreground: #000000;
+  --success: #2b8a3e;
+  --bg-selected: #e2dfd6;
+  --fg-faint: #9ca3af;
+  --danger-fg: #ffffff;
   --toast-bg: #1f2328;
   --toast-fg: #ffffff;
 }
 [data-theme="default-dark"] {
   color-scheme: dark;
-  --bg: #16181c;
-  --bg-raised: #1f2228;
-  --bg-sunken: #121418;
-  --bg-hover: #2a2e35;
-  --bg-selected: #33373f;
-  --fg: #e6e6e6;
-  --fg-muted: #9ca3af;
-  --fg-faint: #6b7280;
+  --background: #16181c;
+  --foreground: #e6e6e6;
+  --card: #1f2228;
+  --card-foreground: #e6e6e6;
+  --popover: #1f2228;
+  --popover-foreground: #e6e6e6;
+  --primary: #8cb4d8;
+  --primary-foreground: #0b1d28;
+  --secondary: #2a2e35;
+  --secondary-foreground: #e6e6e6;
+  --muted: #121418;
+  --muted-foreground: #9ca3af;
+  --accent: #2a2e35;
+  --accent-foreground: #e6e6e6;
+  --destructive: #ff6b6b;
   --border: #30343b;
-  --accent: #8cb4d8;
-  --accent-fg: #0b1d28;
-  --danger: #ff6b6b;
-  --danger-fg: #16181c;
-  --success: #51cf66;
+  --input: #30343b;
+  --ring: #8cb4d8;
   --warning: #ff8a5c;
+  --warning-foreground: #16181c;
+  --success: #51cf66;
+  --bg-selected: #33373f;
+  --fg-faint: #6b7280;
+  --danger-fg: #16181c;
   --toast-bg: #e6e6e6;
   --toast-fg: #16181c;
 }
@@ -91,81 +111,117 @@
 /* ---- Catppuccin（DESIGN.md 1.2 の割り当て） ---- */
 [data-theme="latte"] {
   color-scheme: light;
-  --bg: #eff1f5;
-  --bg-raised: #eff1f5;
-  --bg-sunken: #e6e9ef;
-  --bg-hover: #ccd0da;
-  --bg-selected: color-mix(in srgb, #7c7f93 25%, #eff1f5);
-  --fg: #4c4f69;
-  --fg-muted: #6c6f85;
-  --fg-faint: #8c8fa1;
+  --background: #eff1f5;
+  --foreground: #4c4f69;
+  --card: #eff1f5;
+  --card-foreground: #4c4f69;
+  --popover: #eff1f5;
+  --popover-foreground: #4c4f69;
+  --primary: #8839ef;
+  --primary-foreground: #eff1f5;
+  --secondary: #ccd0da;
+  --secondary-foreground: #4c4f69;
+  --muted: #e6e9ef;
+  --muted-foreground: #6c6f85;
+  --accent: #ccd0da;
+  --accent-foreground: #4c4f69;
+  --destructive: #d20f39;
   --border: #ccd0da;
-  --accent: #8839ef;
-  --accent-fg: #eff1f5;
-  --danger: #d20f39;
-  --danger-fg: #eff1f5;
-  --success: #40a02b;
+  --input: #ccd0da;
+  --ring: #8839ef;
   --warning: #fe640b;
+  --warning-foreground: #eff1f5;
+  --success: #40a02b;
+  --bg-selected: color-mix(in srgb, #7c7f93 25%, #eff1f5);
+  --fg-faint: #8c8fa1;
+  --danger-fg: #eff1f5;
   --toast-bg: #4c4f69;
   --toast-fg: #eff1f5;
 }
 [data-theme="frappe"] {
   color-scheme: dark;
-  --bg: #303446;
-  --bg-raised: #303446;
-  --bg-sunken: #292c3c;
-  --bg-hover: #414559;
-  --bg-selected: color-mix(in srgb, #949cbb 25%, #303446);
-  --fg: #c6d0f5;
-  --fg-muted: #a5adce;
-  --fg-faint: #838ba7;
+  --background: #303446;
+  --foreground: #c6d0f5;
+  --card: #303446;
+  --card-foreground: #c6d0f5;
+  --popover: #303446;
+  --popover-foreground: #c6d0f5;
+  --primary: #ca9ee6;
+  --primary-foreground: #303446;
+  --secondary: #414559;
+  --secondary-foreground: #c6d0f5;
+  --muted: #292c3c;
+  --muted-foreground: #a5adce;
+  --accent: #414559;
+  --accent-foreground: #c6d0f5;
+  --destructive: #e78284;
   --border: #414559;
-  --accent: #ca9ee6;
-  --accent-fg: #303446;
-  --danger: #e78284;
-  --danger-fg: #303446;
-  --success: #a6d189;
+  --input: #414559;
+  --ring: #ca9ee6;
   --warning: #ef9f76;
+  --warning-foreground: #303446;
+  --success: #a6d189;
+  --bg-selected: color-mix(in srgb, #949cbb 25%, #303446);
+  --fg-faint: #838ba7;
+  --danger-fg: #303446;
   --toast-bg: #c6d0f5;
   --toast-fg: #303446;
 }
 [data-theme="macchiato"] {
   color-scheme: dark;
-  --bg: #24273a;
-  --bg-raised: #24273a;
-  --bg-sunken: #1e2030;
-  --bg-hover: #363a4f;
-  --bg-selected: color-mix(in srgb, #939ab7 25%, #24273a);
-  --fg: #cad3f5;
-  --fg-muted: #a5adcb;
-  --fg-faint: #8087a2;
+  --background: #24273a;
+  --foreground: #cad3f5;
+  --card: #24273a;
+  --card-foreground: #cad3f5;
+  --popover: #24273a;
+  --popover-foreground: #cad3f5;
+  --primary: #c6a0f6;
+  --primary-foreground: #24273a;
+  --secondary: #363a4f;
+  --secondary-foreground: #cad3f5;
+  --muted: #1e2030;
+  --muted-foreground: #a5adcb;
+  --accent: #363a4f;
+  --accent-foreground: #cad3f5;
+  --destructive: #ed8796;
   --border: #363a4f;
-  --accent: #c6a0f6;
-  --accent-fg: #24273a;
-  --danger: #ed8796;
-  --danger-fg: #24273a;
-  --success: #a6da95;
+  --input: #363a4f;
+  --ring: #c6a0f6;
   --warning: #f5a97f;
+  --warning-foreground: #24273a;
+  --success: #a6da95;
+  --bg-selected: color-mix(in srgb, #939ab7 25%, #24273a);
+  --fg-faint: #8087a2;
+  --danger-fg: #24273a;
   --toast-bg: #cad3f5;
   --toast-fg: #24273a;
 }
 [data-theme="mocha"] {
   color-scheme: dark;
-  --bg: #1e1e2e;
-  --bg-raised: #1e1e2e;
-  --bg-sunken: #181825;
-  --bg-hover: #313244;
-  --bg-selected: color-mix(in srgb, #9399b2 25%, #1e1e2e);
-  --fg: #cdd6f4;
-  --fg-muted: #a6adc8;
-  --fg-faint: #7f849c;
+  --background: #1e1e2e;
+  --foreground: #cdd6f4;
+  --card: #1e1e2e;
+  --card-foreground: #cdd6f4;
+  --popover: #1e1e2e;
+  --popover-foreground: #cdd6f4;
+  --primary: #cba6f7;
+  --primary-foreground: #1e1e2e;
+  --secondary: #313244;
+  --secondary-foreground: #cdd6f4;
+  --muted: #181825;
+  --muted-foreground: #a6adc8;
+  --accent: #313244;
+  --accent-foreground: #cdd6f4;
+  --destructive: #f38ba8;
   --border: #313244;
-  --accent: #cba6f7;
-  --accent-fg: #1e1e2e;
-  --danger: #f38ba8;
-  --danger-fg: #1e1e2e;
-  --success: #a6e3a1;
+  --input: #313244;
+  --ring: #cba6f7;
   --warning: #fab387;
+  --warning-foreground: #1e1e2e;
+  --success: #a6e3a1;
+  --bg-selected: color-mix(in srgb, #9399b2 25%, #1e1e2e);
+  --fg-faint: #7f849c;
+  --danger-fg: #1e1e2e;
   --toast-bg: #cdd6f4;
   --toast-fg: #1e1e2e;
 }
@@ -192,6 +248,16 @@
 /* ---- ほかのトークンから作るもの。各テーマの要素で解決するよう、すべてのテーマのセレクタで宣言する（DESIGN.md 1.2） ---- */
 :root:not([data-theme]),
 [data-theme] {
-  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --accent-soft: color-mix(in srgb, var(--primary) 14%, var(--background));
   --on-media: #ffffff;
+
+  /* 旧い名前の別名（DESIGN.md 1.1）。アプリのためだけに残し、v1.0.0 で消す。--accent は意味が変わったので別名にしない */
+  --bg: var(--background);
+  --bg-raised: var(--card);
+  --bg-sunken: var(--muted);
+  --bg-hover: var(--accent);
+  --fg: var(--foreground);
+  --fg-muted: var(--muted-foreground);
+  --accent-fg: var(--primary-foreground);
+  --danger: var(--destructive);
 }
