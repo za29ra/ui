@@ -9,7 +9,10 @@ import { hasNewVersion } from "./version.js";
 const INTERVAL_MS = 30 * 60 * 1000;
 /** 確かめる最短の間隔（ミリ秒）。アプリの切り替えを繰り返しても取りに行きすぎない */
 const MIN_GAP_MS = 60 * 1000;
-/** buildId は画面に埋め込んだビルドの ID（version.json の buildId と比べる） */
+/**
+ * buildId は画面に埋め込んだビルドの ID（version.json の buildId と比べる）
+ * @deprecated pwa-kit/update-check を使う。v1.0.0 で消す
+ */
 export function useUpdateCheck(buildId, notify) {
     useEffect(() => {
         let last = 0;

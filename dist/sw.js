@@ -3,7 +3,10 @@
  * Push を受けたら必ず通知を出す（出さない push が続くと iOS は購読を取り消す）のは、各アプリの push の処理で守る。
  * 型は ServiceWorkerGlobalScope に頼らず、使う部分だけで受ける
  */
-/** 通知の data からタップで開くパス。アプリのパスでなければ "/" */
+/**
+ * 通知の data からタップで開くパス。アプリのパスでなければ "/"
+ * @deprecated pwa-kit/sw を使う。v1.0.0 で消す
+ */
 export function notificationPath(data, isAppPath) {
     const path = data !== null && typeof data === "object" ? data.path : undefined;
     return typeof path === "string" && isAppPath(path) ? path : "/";
@@ -11,6 +14,7 @@ export function notificationPath(data, isAppPath) {
 /**
  * 通知をタップしたとき: 開いているウィンドウがあれば遷移を頼んで前に出し、無ければ開く。
  * PC でタブが複数あるときは、見えているタブを移す
+ * @deprecated pwa-kit/sw を使う。v1.0.0 で消す
  */
 export async function openOrFocus(clients, path) {
     const list = await clients.matchAll({ type: "window", includeUncontrolled: true });

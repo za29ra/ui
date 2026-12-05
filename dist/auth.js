@@ -3,16 +3,23 @@
  * 呼ぶ側は転送をたどらない（`redirect: "manual"`）で取る。たどるとログイン画面の HTML を API の応答として受けてしまう
  */
 import { appKey } from "./storage.js";
-/** 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外 */
+/**
+ * 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外
+ * @deprecated pwa-kit/auth を使う。v1.0.0 で消す
+ */
 export function authExpired(res) {
     const isJson = (res.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json");
     return res.type === "opaqueredirect" || res.status === 401 || (!isJson && res.status < 500);
 }
-/** ログインの期限切れで読み込み直す間隔の下限 */
+/**
+ * ログインの期限切れで読み込み直す間隔の下限
+ * @deprecated pwa-kit/auth を使う。v1.0.0 で消す
+ */
 export const RELOAD_INTERVAL_MS = 60_000;
 /**
  * ページを読み込み直してログインに回す。1 分に 1 回まで
  * （設定の誤りで API が 401 を返し続けるときに、読み込み直しを繰り返さないため）。読み込み直したら true
+ * @deprecated pwa-kit/auth を使う。v1.0.0 で消す
  */
 export function reloadOnce(app, storage, now, reload) {
     const key = appKey(app, "reloadedAt");

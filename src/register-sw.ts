@@ -4,6 +4,7 @@
  */
 import { navigatePath } from "./sw-message.ts";
 
+/** @deprecated pwa-kit/register-sw を使う。v1.0.0 で消す */
 export function registerServiceWorker(url = "/sw.js"): void {
   if (!("serviceWorker" in navigator)) return;
   addEventListener("load", () => {
@@ -11,7 +12,10 @@ export function registerServiceWorker(url = "/sw.js"): void {
   });
 }
 
-/** 通知をタップしたとき、開いているウィンドウに Service Worker が遷移を頼む。解除する関数を返す */
+/**
+ * 通知をタップしたとき、開いているウィンドウに Service Worker が遷移を頼む。解除する関数を返す
+ * @deprecated pwa-kit/register-sw を使う。v1.0.0 で消す
+ */
 export function listenNavigate(isAppPath: (path: string) => boolean, handler: (path: string) => void): () => void {
   if (!("serviceWorker" in navigator)) return () => {};
   const on = (e: MessageEvent) => {

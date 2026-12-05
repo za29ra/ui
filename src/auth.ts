@@ -4,25 +4,35 @@
  */
 import { appKey, type StorageLike } from "./storage.ts";
 
-/** fetch の応答のうち、ログイン切れの判定に使う部分 */
+/**
+ * fetch の応答のうち、ログイン切れの判定に使う部分
+ * @deprecated pwa-kit/auth を使う。v1.0.0 で消す
+ */
 export interface ResponseHead {
   type: string;
   status: number;
   headers: { get(name: string): string | null };
 }
 
-/** 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外 */
+/**
+ * 応答がログイン切れか: 転送（opaqueredirect）・401・5xx でない JSON 以外
+ * @deprecated pwa-kit/auth を使う。v1.0.0 で消す
+ */
 export function authExpired(res: ResponseHead): boolean {
   const isJson = (res.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json");
   return res.type === "opaqueredirect" || res.status === 401 || (!isJson && res.status < 500);
 }
 
-/** ログインの期限切れで読み込み直す間隔の下限 */
+/**
+ * ログインの期限切れで読み込み直す間隔の下限
+ * @deprecated pwa-kit/auth を使う。v1.0.0 で消す
+ */
 export const RELOAD_INTERVAL_MS = 60_000;
 
 /**
  * ページを読み込み直してログインに回す。1 分に 1 回まで
  * （設定の誤りで API が 401 を返し続けるときに、読み込み直しを繰り返さないため）。読み込み直したら true
+ * @deprecated pwa-kit/auth を使う。v1.0.0 で消す
  */
 export function reloadOnce(app: string, storage: () => StorageLike, now: number, reload: () => void): boolean {
   const key = appKey(app, "reloadedAt");

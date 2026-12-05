@@ -1,6 +1,6 @@
 # DESIGN.md
 
-個人用の PWA 群（Preact + Vite）で共有する、見た目と操作の決まり。トークン・基本コンポーネント・共通のロジックはこのリポジトリ（`ui`）に置き、各アプリは git の依存として読む。
+個人用の PWA 群（Preact + Vite）で共有する、見た目と操作の決まり。トークン・基本コンポーネントはこのリポジトリ（`ui`）に置き、各アプリは git の依存として読む。見た目を持たない PWA の処理（新しい版・通知・テーマの保存など）は `pwa-kit`（za29ra/pwa-kit）に移した（2.6）。
 
 方針は 1 つ: **ユーザーが覚えるもの（操作の文法）は統一し、ドメインに依存するもの（情報の見せ方）はアプリごとに最適化する。** 原則として揃え、揃えないところは理由を書く。
 
@@ -9,7 +9,7 @@
 | デザイントークン（色の役割・文字・余白・角丸・影・動き） | 統一。標準テーマのアクセントだけアプリ別 | `ui` |
 | 基本コンポーネント（ボタン・入力・ダイアログ・シート・トースト・メニュー・空の状態など） | 統一 | `ui` |
 | 操作の文法（閉じ方・決定・削除と取り消し・スワイプ・検索・設定の構成） | 統一 | この文書 |
-| PWA の状態（新しい版・ログイン切れ・オフライン・通知） | 統一 | `ui` |
+| PWA の状態（新しい版・ログイン切れ・オフライン・通知） | 統一 | `pwa-kit` |
 | レイアウト・情報密度 | アプリ別 | 各アプリ |
 | ドメインの部品（予定の行・記事のカード・エディタなど） | アプリ別 | 各アプリ |
 
@@ -21,7 +21,7 @@
 
 ### 1.1 テーマ
 
-テーマは 6 つ。`<html data-theme="…">` で切り替え、各テーマが `color-scheme` も決める（`light-dark()` はこれに従う）。`data-theme` は描画の前に必ず付ける（2.6 の `theme`）。`data-theme` の無い文書（部品の見本の iframe など）のために、`ui/tokens.css` は `:root:not([data-theme])` にも `default-light` の値を置く。
+テーマは 6 つ。`<html data-theme="…">` で切り替え、各テーマが `color-scheme` も決める（`light-dark()` はこれに従う）。`data-theme` は描画の前に必ず付ける（`pwa-kit/theme` の `themeBootScript`。2.6）。`data-theme` の無い文書（部品の見本の iframe など）のために、`ui/tokens.css` は `:root:not([data-theme])` にも `default-light` の値を置く。
 
 | `data-theme` | 系統 | 備考 |
 |---|---|---|
@@ -299,7 +299,7 @@
 
 ### 2.2 シートとダイアログの境目
 
-**画面の短い辺と窓の幅がどちらも 600px 以上なら、シートをダイアログにする**（iPad・PC）。判定は `ui` の `dialog-layout` の 1 つだけで行い、`<html>` の class（`dialogs`）で CSS に伝える。アプリは自分で決めない。アプリのレイアウトの境目（サイドナビを出す幅など）とは別。
+**画面の短い辺と窓の幅がどちらも 600px 以上なら、シートをダイアログにする**（iPad・PC）。判定は `pwa-kit/dialog-layout` の 1 つだけで行い（`ui/dialog-layout` は非推奨）、`<html>` の class（`dialogs`）で CSS に伝える。アプリは自分で決めない。アプリのレイアウトの境目（サイドナビを出す幅など）とは別。
 
 ### 2.3 共通の約束
 
@@ -357,25 +357,25 @@
 
 ### 2.6 共通のロジック
 
-見た目のない共通の処理も `ui` に置く。アプリはコピーせず、ここから読む。
+見た目のない共通の処理。**下の表で「非推奨」と書いたモジュールは `pwa-kit` に移した。** アプリは `pwa-kit/<名前>` から読む（`ui` の同じ名前のものは v1.0.0 で消す）。中身と使い方の決まりは pwa-kit の DESIGN.md にある。アプリはコピーせず、ここか `pwa-kit` から読む。
 
 | モジュール | export | 中身 |
 |---|---|---|
-| `theme` | `ui/theme`: 型・`MODES`・`LIGHT_THEMES`・`DARK_THEMES`・`DEFAULT_THEME_PREFS`・`DARK_QUERY`・`themeKey(app)`・`resolveTheme`・`loadThemePrefs(app, storage)`・`saveThemePrefs(app, storage, prefs)`・`themeBootScript(app)`。`ui/use-theme`: `useTheme(app, storage)`・`ThemeState` | 表示とテーマの選択・保存・`data-theme` の付け替え・`<meta name="theme-color">`。描画の前に `data-theme` を付ける `index.html` の小さなスクリプトも、同じ規則で `ui` が出す。`themeBootScript(app)` をアプリのビルドで `<head>` に差し込む |
-| `update-check` / `version` | `ui/version`: `VERSION_PATH`・`buildIdOf`・`hasNewVersion`。`ui/update-check`: `useUpdateCheck(buildId, notify)` | 新しい版の配信を見つけて、トーストで再読み込みを勧める（4 章） |
-| `register-sw` / `sw-message` | `ui/register-sw`: `registerServiceWorker(url?)`・`listenNavigate(isAppPath, handler)`。`ui/sw-message`: `navigatePath(data, isAppPath)` | Service Worker の登録と、画面との知らせ |
-| `sw` | `ui/sw`: `ClientLike`・`ClientsLike`・`openOrFocus(clients, path)`・`notificationPath(data, isAppPath)` | Service Worker の共通の部分（通知のタップで開く `openOrFocus`・`notificationPath`）。Push を受けたら必ず通知を出すのはアプリの push の処理で守る |
-| `push` | `ui/push`: `PushStatus`・`PushEnv`・`pushStatus`・`SubscriptionLike`・`PushSubscribeRequest`・`subscribeRequest`・`sameKey`・`b64urlEncode`・`b64urlDecode`。`ui/use-push`: `PushApi`・`PushControl`・`usePush(api, notify)` | Web Push の購読・鍵の入れ替え。VAPID の公開鍵は引数で受け取る |
-| `badge` | `ui/badge`: `BadgeApi`・`setBadge(nav, count)` | ホーム画面のアイコンのバッジを付ける・消す（数えるものはアプリ別） |
-| `auth` | `ui/auth`: `RELOAD_INTERVAL_MS`・`ResponseHead`・`authExpired(res)`・`reloadOnce(app, storage, now, reload)` | ログイン切れの検出（`authExpired`）と、間を空けた読み込み直し（`reloadOnce`） |
-| `pull` | `ui/pull`: 判定の関数と定数（`PULL_TRIGGER`・`pullDistance`・`pullReady`・`pullAxis`・`isScrollContainer`・`refreshDone` など）。`ui/pull-refresh`: `PullRefresh`・`PullRefreshProps`・`DEFAULT_BLOCK`・`blocked(target, block?, scroller?)` | 下へ引く操作の判定と、PullRefresh の部品（2.1） |
-| `dialog-layout` | `ui/dialog-layout`: `SHEET_MAX_PX`・`usesDialog`・`isDialogLayout`・`watchDialogLayout` | 2.2 の判定 |
+| `theme`（**非推奨。`pwa-kit/theme`・`pwa-kit/use-theme`**） | `ui/theme`: 型・`MODES`・`LIGHT_THEMES`・`DARK_THEMES`・`DEFAULT_THEME_PREFS`・`DARK_QUERY`・`themeKey(app)`・`resolveTheme`・`loadThemePrefs(app, storage)`・`saveThemePrefs(app, storage, prefs)`・`themeBootScript(app)`。`ui/use-theme`: `useTheme(app, storage)`・`ThemeState` | 表示とテーマの選択・保存・`data-theme` の付け替え・`<meta name="theme-color">`。描画の前に `data-theme` を付ける `index.html` の小さなスクリプトも、同じ規則で `ui` が出す。`themeBootScript(app)` をアプリのビルドで `<head>` に差し込む |
+| `update-check` / `version`（**非推奨。`pwa-kit/update-check`・`pwa-kit/version`**） | `ui/version`: `VERSION_PATH`・`buildIdOf`・`hasNewVersion`。`ui/update-check`: `useUpdateCheck(buildId, notify)` | 新しい版の配信を見つけて、トーストで再読み込みを勧める（4 章） |
+| `register-sw` / `sw-message`（**非推奨。`pwa-kit/register-sw`・`pwa-kit/sw-message`**） | `ui/register-sw`: `registerServiceWorker(url?)`・`listenNavigate(isAppPath, handler)`。`ui/sw-message`: `navigatePath(data, isAppPath)` | Service Worker の登録と、画面との知らせ |
+| `sw`（**非推奨。`pwa-kit/sw`**） | `ui/sw`: `ClientLike`・`ClientsLike`・`openOrFocus(clients, path)`・`notificationPath(data, isAppPath)` | Service Worker の共通の部分（通知のタップで開く `openOrFocus`・`notificationPath`）。Push を受けたら必ず通知を出すのはアプリの push の処理で守る |
+| `push`（**非推奨。`pwa-kit/push`・`pwa-kit/use-push`**） | `ui/push`: `PushStatus`・`PushEnv`・`pushStatus`・`SubscriptionLike`・`PushSubscribeRequest`・`subscribeRequest`・`sameKey`・`b64urlEncode`・`b64urlDecode`。`ui/use-push`: `PushApi`・`PushControl`・`usePush(api, notify)` | Web Push の購読・鍵の入れ替え。VAPID の公開鍵は引数で受け取る |
+| `badge`（**非推奨。`pwa-kit/badge`**） | `ui/badge`: `BadgeApi`・`setBadge(nav, count)` | ホーム画面のアイコンのバッジを付ける・消す（数えるものはアプリ別） |
+| `auth`（**非推奨。`pwa-kit/auth`**） | `ui/auth`: `RELOAD_INTERVAL_MS`・`ResponseHead`・`authExpired(res)`・`reloadOnce(app, storage, now, reload)` | ログイン切れの検出（`authExpired`）と、間を空けた読み込み直し（`reloadOnce`） |
+| `pull`（**`ui/pull` は非推奨。`pwa-kit/pull`**。`ui/pull-refresh` は残る） | `ui/pull`: 判定の関数と定数（`PULL_TRIGGER`・`pullDistance`・`pullReady`・`pullAxis`・`isScrollContainer`・`refreshDone` など）。`ui/pull-refresh`: `PullRefresh`・`PullRefreshProps`・`DEFAULT_BLOCK`・`blocked(target, block?, scroller?)` | 下へ引く操作の判定と、PullRefresh の部品（2.1） |
+| `dialog-layout`（**非推奨。`pwa-kit/dialog-layout`**） | `ui/dialog-layout`: `SHEET_MAX_PX`・`usesDialog`・`isDialogLayout`・`watchDialogLayout` | 2.2 の判定 |
 | `toast` | `ui/toast-state`: `ToastAction`・`ToastState`・`Notify`・`dismissToast`・`toastKind`。`ui/toast`: その再 export と `useToastState()`・`Toast` | トーストの状態（文言・操作・sticky・id）と部品（2.1・3.4） |
 | `modal-rules` / `popup-rules` | `ui/modal-rules`: `isBackdropClick`・`closesOnEscape`・`inSheetTop`・`isDismissSwipe`・`keyboardInset`・`blocksTouchScroll`・`isTextField`・`revealDelta` など。`ui/popup-rules`: `placePopup`・`popupMaxHeight`・`visibleView`・`pickStep`・`pressKind` など | シートを閉じる操作の判定・キーボードの分の高さと、Popup の位置（`ui/modal`・`ui/popup` が使う） |
 | `menu-rules` | `ui/menu-rules`: `nextMenuIndex(key, current, count)`・`moveInMenu(e)`・`opensOnRelease(buttons)`・`afterRelease(win, run, defer?)` | メニューの ↑↓・Home・End の移動と、右クリックでボタンを押したままなら離してから開く判定（`ui/menu` が使う） |
-| `settings-text` | `ui/settings-text`: `PushIconName`・`PushTextOptions`・`PUSH_STATES`・`pushStateText(status, { appName, onDetail })` | 通知の状態の見出し・説明・アイコンの名前（4 章。`NotifySettings` が使う） |
-| `storage` | `ui/storage`: `StorageLike`・`appKey(app, key)` | 端末に覚えるキーの決まり（`<アプリ名>.<キー>`。アプリ名は英小文字・数字・`-`）と `StorageLike`。読み書きは各モジュール（`theme`・`auth`）が行う |
-| `pwa` | `ui/pwa`: `isStandalone()`・`isIos()` | ホーム画面から開いているか・iOS か |
+| `settings-text`（**非推奨。`pwa-kit/settings-text`**） | `ui/settings-text`: `PushIconName`・`PushTextOptions`・`PUSH_STATES`・`pushStateText(status, { appName, onDetail })` | 通知の状態の見出し・説明・アイコンの名前（4 章。`NotifySettings` が使う） |
+| `storage`（**非推奨。`pwa-kit/storage`**） | `ui/storage`: `StorageLike`・`appKey(app, key)` | 端末に覚えるキーの決まり（`<アプリ名>.<キー>`。アプリ名は英小文字・数字・`-`）と `StorageLike`。読み書きは各モジュール（`theme`・`auth`）が行う |
+| `pwa`（**非推奨。`pwa-kit/pwa`**） | `ui/pwa`: `isStandalone()`・`isIos()` | ホーム画面から開いているか・iOS か |
 
 アプリが渡すもの（アプリごとに違うので `ui` は持たない）:
 
@@ -466,7 +466,7 @@
 - 変えたら**すぐ反映して保存**する。保存ボタンは置かない。
 - 項目が 2 つ以上なら、上の Tabs で 1 つずつ出し、開いている項目は URL（`/settings/<項目>`）に持つ。
 - 共通の項目は同じ名前・同じ中身: **テーマ**（1.1）、**通知**（4 章）。並びは アプリ固有の項目 → テーマ → 通知。
-- 端末ごとの設定は `localStorage` に `<アプリ名>.<キー>` で持つ（2.6 の `storage`）。
+- 端末ごとの設定は `localStorage` に `<アプリ名>.<キー>` で持つ（`pwa-kit/storage`。2.6）。
 
 ---
 
@@ -483,7 +483,7 @@
 | **通知** | 設定の「通知」で、この端末の購読の状態（非対応・許可されていない・受け取っていない・受け取っている・ホーム画面への追加が必要）と操作を出す |
 | **バッジ** | ホーム画面のアイコンに件数を出す。数えるものはアプリ別 |
 
-Service Worker は、共通の部分を `ui` の `sw` から読み、キャッシュする範囲はアプリで決める。
+Service Worker は、共通の部分を `pwa-kit/sw` から読み（`ui/sw` は非推奨）、キャッシュする範囲はアプリで決める。
 
 ---
 
@@ -536,6 +536,6 @@ UI を変えたらこれで確かめる。
 
 - `package.json` で `ui` をタグで固定して読む（`github:za29ra/ui#v<版>`）。
 - `web/src/styles.css` の先頭で `ui/tokens.css`・`ui/base.css`・`ui/components.css` の順に読み、そのあとにアプリのアクセント・ドメインの色（1.8）・レイアウトを書く。`components.css` はすべて詳細度 0 なので、アプリの規則が必ず勝つ。文脈で使う規則の多いアプリの class（シートの `.sheet` など）は残し、`ui-` の class を足して、重なる宣言だけを消してよい。
-- ロジックは `ui/<モジュール>` から読む。純粋な関数（`theme`・`push`・`pull`・`modal-rules`・`popup-rules`・`menu-rules`・`toast-state`・`settings-text` など）と、フック・部品（`use-theme`・`use-push`・`update-check`・`toast`・`pull-refresh`・`modal`・`popup`・`sheet-frame`・`confirm`・`settings`・`menu`・`field`・`banner`）はファイルが別なので、アプリの `node --test` は純粋な関数だけを読める。
+- ロジックは `ui/<モジュール>` から読む。見た目を持たない PWA の処理（2.6 で非推奨と書いたもの）は `pwa-kit/<モジュール>` から読む。純粋な関数（`modal-rules`・`popup-rules`・`menu-rules`・`toast-state` など）と、フック・部品（`toast`・`pull-refresh`・`modal`・`popup`・`sheet-frame`・`confirm`・`settings`・`menu`・`field`・`banner`）はファイルが別なので、アプリの `node --test` は純粋な関数だけを読める。
 - 部品はアプリの class を `class` で受けて、`ui-` の class の後ろに足す。部品のアイコンは `ui-ico-*`（2.5）。
 - アプリの `CLAUDE.md` は、**`node_modules/ui/DESIGN.md`**（固定した版と同じ文書）を参照し、「このアプリの例外」（ドメインの色・段階にない大きさ・レイアウトの境目・使わない部品とその理由）を書く。

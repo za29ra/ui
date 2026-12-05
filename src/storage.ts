@@ -4,11 +4,13 @@
  * storage は関数で受ける（localStorage を読むだけで例外になるブラウザがあるため）
  */
 
+/** @deprecated pwa-kit/storage を使う。v1.0.0 で消す */
 export interface StorageLike {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
 }
 
+/** @deprecated pwa-kit/storage を使う。v1.0.0 で消す */
 export function appKey(app: string, key: string): string {
   if (!/^[a-z0-9-]+$/.test(app)) throw new Error(`アプリ名が不正です: ${app}`);
   return `${app}.${key}`;

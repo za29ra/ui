@@ -5,34 +5,45 @@
 import type { StorageLike } from "./storage.ts";
 import { appKey } from "./storage.ts";
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export type Mode = "auto" | "light" | "dark";
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export type LightTheme = "default-light" | "latte";
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export type DarkTheme = "default-dark" | "frappe" | "macchiato" | "mocha";
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export type ThemeId = LightTheme | DarkTheme;
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export interface ThemePrefs {
   mode: Mode;
   light: LightTheme;
   dark: DarkTheme;
 }
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export interface ResolvedTheme {
   id: ThemeId;
   scheme: "light" | "dark";
 }
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export const MODES: Array<{ id: Mode; name: string }> = [
   { id: "auto", name: "自動" },
   { id: "light", name: "ライト" },
   { id: "dark", name: "ダーク" },
 ];
 
-/** 先頭が既定（現行のテーマ） */
+/**
+ * 先頭が既定（現行のテーマ）
+ * @deprecated pwa-kit/theme を使う。v1.0.0 で消す
+ */
 export const LIGHT_THEMES: Array<{ id: LightTheme; name: string }> = [
   { id: "default-light", name: "標準" },
   { id: "latte", name: "Catppuccin Latte" },
 ];
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export const DARK_THEMES: Array<{ id: DarkTheme; name: string }> = [
   { id: "default-dark", name: "標準" },
   { id: "frappe", name: "Catppuccin Frappé" },
@@ -40,15 +51,21 @@ export const DARK_THEMES: Array<{ id: DarkTheme; name: string }> = [
   { id: "mocha", name: "Catppuccin Mocha" },
 ];
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export const DEFAULT_THEME_PREFS: ThemePrefs = { mode: "auto", light: "default-light", dark: "default-dark" };
 
-/** 設定を覚えるキー（`<アプリ名>.theme`） */
+/**
+ * 設定を覚えるキー（`<アプリ名>.theme`）
+ * @deprecated pwa-kit/theme を使う。v1.0.0 で消す
+ */
 export function themeKey(app: string): string {
   return appKey(app, "theme");
 }
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export const DARK_QUERY = "(prefers-color-scheme: dark)";
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export function resolveTheme(prefs: ThemePrefs, systemDark: boolean): ResolvedTheme {
   const dark = prefs.mode === "dark" || (prefs.mode === "auto" && systemDark);
   return dark ? { id: prefs.dark, scheme: "dark" } : { id: prefs.light, scheme: "light" };
@@ -62,6 +79,7 @@ function pick<T extends string>(list: Array<{ id: T }>, value: unknown, fallback
 /**
  * storage は関数で受ける（localStorage を読むだけで例外になるブラウザがあるため）。
  * アプリ名が不正なら投げる（storage の例外と違い、黙って既定にしない）
+ * @deprecated pwa-kit/theme を使う。v1.0.0 で消す
  */
 export function loadThemePrefs(app: string, storage: () => StorageLike): ThemePrefs {
   const key = themeKey(app);
@@ -78,6 +96,7 @@ export function loadThemePrefs(app: string, storage: () => StorageLike): ThemePr
   }
 }
 
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export function saveThemePrefs(app: string, storage: () => StorageLike, prefs: ThemePrefs): void {
   const key = themeKey(app);
   try {
@@ -90,6 +109,7 @@ export function saveThemePrefs(app: string, storage: () => StorageLike, prefs: T
 /**
  * 描画の前に <html data-theme> を付ける、index.html の <head> に差し込む小さなスクリプト（読み込み直後に色がちらつかないように）。
  * 決め方は resolveTheme・loadThemePrefs と同じ（テストで全部の組を確かめる）。古いブラウザでも動くよう ES5 で書く
+ * @deprecated pwa-kit/theme を使う。v1.0.0 で消す
  */
 export function themeBootScript(app: string): string {
   const light = JSON.stringify(LIGHT_THEMES.map((t) => t.id));

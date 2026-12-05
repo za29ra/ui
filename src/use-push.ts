@@ -6,6 +6,7 @@ import { useEffect, useState } from "preact/hooks";
 import { b64urlDecode, pushStatus, sameKey, subscribeRequest, type PushStatus, type PushSubscribeRequest } from "./push.ts";
 import { isIos, isStandalone } from "./pwa.ts";
 
+/** @deprecated pwa-kit/use-push を使う。v1.0.0 で消す */
 export interface PushControl {
   /** 読み込み中は null */
   status: PushStatus | null;
@@ -14,7 +15,10 @@ export interface PushControl {
   disable(): void;
 }
 
-/** アプリの API のうち、通知の購読に使う部分（アプリの API の呼び出しをそのまま渡せる形） */
+/**
+ * アプリの API のうち、通知の購読に使う部分（アプリの API の呼び出しをそのまま渡せる形）
+ * @deprecated pwa-kit/use-push を使う。v1.0.0 で消す
+ */
 export interface PushApi {
   pushConfig(): Promise<{ vapidPublicKey: string }>;
   subscribePush(body: PushSubscribeRequest): Promise<unknown>;
@@ -75,6 +79,7 @@ async function disablePush(api: PushApi): Promise<void> {
   await sub.unsubscribe();
 }
 
+/** @deprecated pwa-kit/use-push を使う。v1.0.0 で消す */
 export function usePush(api: PushApi, notify: (text: string) => void): PushControl {
   const [status, setStatus] = useState<PushStatus | null>(null);
   const [busy, setBusy] = useState(false);

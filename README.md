@@ -1,6 +1,6 @@
 # ui
 
-個人用の PWA 群（Preact + Vite）で共有する、デザイントークン・基本コンポーネント・PWA の共通処理。
+個人用の PWA 群（Preact + Vite）で共有する、デザイントークンと基本コンポーネント。見た目を持たない PWA の処理は [`pwa-kit`](https://github.com/za29ra/pwa-kit) にある。
 
 決まりは [DESIGN.md](DESIGN.md)。
 
@@ -8,9 +8,9 @@
 
 - アプリは git の依存として読む: `"ui": "github:za29ra/ui#v<版>"`。
 - **タグには、ビルドした `dist/`（`.js` と `.d.ts`）をコミットする。** Node は `node_modules` の中の `.ts` の型を除去しない（`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`）ので、アプリの `node --test` が読めない。pnpm は依存の build スクリプトを既定で走らせないので、`prepare` には頼らない。
-- `package.json` の `exports` で、JS のモジュール（`ui/contrast`・`ui/css-themes`、共通のロジック `ui/theme`・`ui/push`・`ui/pull-refresh` など。一覧は DESIGN.md 2.6）と CSS（`ui/tokens.css`・`ui/base.css`・`ui/components.css`）・`ui/DESIGN.md` を出す。モジュールを足したら、ここにも足す。
+- `package.json` の `exports` で、JS のモジュール（`ui/contrast`・`ui/css-themes`・`ui/modal-rules`・`ui/pull-refresh`・部品の `ui/modal`・`ui/menu` など。共通のロジックの一覧は DESIGN.md 2.6）と CSS（`ui/tokens.css`・`ui/base.css`・`ui/components.css`）・`ui/DESIGN.md` を出す。モジュールを足したら、ここにも足す。
 - `package.json` の `files` に `dist`・CSS・`DESIGN.md` を入れる（pnpm は git の依存を pack してから入れるので、`files` が無いと `.gitignore` に入れたものが落ちる）。
-- `preact` は `peerDependencies`（`>=11`）にしている（`dependencies` にすると Preact が 2 つ読まれ、フックが壊れる）。フック（`ui/use-theme`・`ui/use-push` など）と PullRefresh が `preact/hooks` を読むので、アプリは自分の依存に `preact` を入れておく。
+- `preact` は `peerDependencies`（`>=11`）にしている（`dependencies` にすると Preact が 2 つ読まれ、フックが壊れる）。部品（`ui/modal`・`ui/toast`・`ui/pull-refresh` など）が `preact` と `preact/hooks` を読むので、アプリは自分の依存に `preact` を入れておく。
 - 値の検査（`bin/check-tokens.js`、DESIGN.md 5.1）は、まだ無い。作ったら、アプリのテストから呼ぶ（呼び方は実装のときに書く）。
 
 ## 版
@@ -21,6 +21,7 @@
 - v0.4.0: シート・ダイアログ・確認・トースト・Popup・設定の部品。
 - v0.5.0: アイコンの土台とメニュー（`.ui-ico`・`ui-ico-*`、`ui/menu`・`ui/menu-rules`）。破壊的な変更: `ui/close-icon` と、部品のアイコンの props（`SheetClose` の `icon`・`SheetFrame` の `closeIcon`・`ThemeSettings` の `checkIcon`・`NotifySettings` の `icons`）を消した。部品は `ui-ico-*` を描く。
 - v0.6.0: Field・検索欄・Banner（`ui/field`・`.ui-field`、`.ui-search`・`ui-ico-search`、`ui/banner`・`.ui-banner`）。
+- v0.7.0: 見た目を持たない PWA の処理（`pwa`・`register-sw`・`sw-message`・`sw`・`push`・`use-push`・`badge`・`auth`・`version`・`update-check`・`theme`・`use-theme`・`dialog-layout`・`pull`・`settings-text`・`storage`）を `pwa-kit` に移し、`ui` のものを非推奨にした（JSDoc の `@deprecated`。v1.0.0 で消す）。アプリは `pwa-kit/<名前>` から読む。`ui` の中身は変えていない（`pwa-kit` の `authExpired` だけは、本文の無い応答をログイン切れにしない点が違う。pwa-kit の README）。
 
 ## 手元で `ui` とアプリを一緒に変える
 

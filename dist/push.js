@@ -1,13 +1,17 @@
 /**
  * 通知の購読の状態と、購読の鍵の取り出し。DOM に触る操作は `use-push.ts`
  */
-/** base64url（パディングなし） */
+/**
+ * base64url（パディングなし）
+ * @deprecated pwa-kit/push を使う。v1.0.0 で消す
+ */
 export function b64urlEncode(bytes) {
     let bin = "";
     for (const b of bytes)
         bin += String.fromCharCode(b);
     return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
+/** @deprecated pwa-kit/push を使う。v1.0.0 で消す */
 export function b64urlDecode(s) {
     const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (s.length % 4)) % 4));
     const out = new Uint8Array(bin.length);
@@ -15,6 +19,7 @@ export function b64urlDecode(s) {
         out[i] = bin.charCodeAt(i);
     return out;
 }
+/** @deprecated pwa-kit/push を使う。v1.0.0 で消す */
 export function pushStatus(e) {
     if (!e.supported)
         return e.ios && !e.standalone ? "needs-install" : "unsupported";
@@ -23,6 +28,7 @@ export function pushStatus(e) {
     // 権限を取り消されると購読が残ることがある。権限がなければ受け取れない
     return e.subscribed && e.permission === "granted" ? "on" : "off";
 }
+/** @deprecated pwa-kit/push を使う。v1.0.0 で消す */
 export function subscribeRequest(sub) {
     const p256dh = sub.getKey("p256dh");
     const auth = sub.getKey("auth");
@@ -33,6 +39,7 @@ export function subscribeRequest(sub) {
 /**
  * 購読に使った公開鍵（sub.options.applicationServerKey）が、今のサーバーの公開鍵と同じか。
  * 違えば（VAPID の鍵を入れ替えた）、その購読にはもう届かないので、購読し直す。鍵が読めない（null）ときは同じとみなす
+ * @deprecated pwa-kit/push を使う。v1.0.0 で消す
  */
 export function sameKey(subscribed, current) {
     if (!subscribed)
