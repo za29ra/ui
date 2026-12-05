@@ -22,6 +22,10 @@
 - v0.5.0: アイコンの土台とメニュー（`.ui-ico`・`ui-ico-*`、`ui/menu`・`ui/menu-rules`）。破壊的な変更: `ui/close-icon` と、部品のアイコンの props（`SheetClose` の `icon`・`SheetFrame` の `closeIcon`・`ThemeSettings` の `checkIcon`・`NotifySettings` の `icons`）を消した。部品は `ui-ico-*` を描く。
 - v0.6.0: Field・検索欄・Banner（`ui/field`・`.ui-field`、`.ui-search`・`ui-ico-search`、`ui/banner`・`.ui-banner`）。
 - v0.7.0: 見た目を持たない PWA の処理（`pwa`・`register-sw`・`sw-message`・`sw`・`push`・`use-push`・`badge`・`auth`・`version`・`update-check`・`theme`・`use-theme`・`dialog-layout`・`pull`・`settings-text`・`storage`）を `pwa-kit` に移し、`ui` のものを非推奨にした（JSDoc の `@deprecated`。v1.0.0 で消す）。アプリは `pwa-kit/<名前>` から読む。`ui` の中身は変えていない（`pwa-kit` の `authExpired` だけは、本文の無い応答をログイン切れにしない点が違う。pwa-kit の README）。
+- v0.8.0: トークンの色の名前を shadcn/ui にそろえた（`--background`・`--foreground`・`--card`・`--popover`・`--primary`・`--secondary`・`--muted`・`--accent`・`--destructive`・`--input`・`--ring`・`--warning-foreground` など。対応は DESIGN.md 1.2）。旧い名前は別名で残し、v1.0.0 で消す。破壊的な変更:
+  - `--accent` の意味が変わった。主の色（主ボタン・選択の印・リンク・フォーカスの輪）から、shadcn と同じ hover の地になった。`--accent` は別名にできないので、旧い意味では読めない。
+  - 角丸を shadcn と同じく `--radius`（`0.625rem`）から計算する。`--radius-sm` は 4px から 6px に、`--radius-lg` は 12px から 10px に変わった（`--radius-md` は 8px のまま。`--radius-xl` を足した）。
+  - アプリの移し方: 標準テーマで上書きしている `--accent` を `--primary` に、`--accent-fg` を `--primary-foreground` に書き換える。フォーカスの輪も同じ色にするなら `--ring` も書く（DESIGN.md 1.8）。CSS で `var(--accent)` を主の色として読んでいるところは `var(--primary)` にする（そのままだと hover の地の色になる）。ほかの旧い名前（`--bg`・`--fg` など）は別名で動くが、新しい名前に移しておく。
 
 ## 手元で `ui` とアプリを一緒に変える
 

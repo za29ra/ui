@@ -169,10 +169,10 @@ test("Field はラベル → 欄 → 補足 → エラーを縦に積む（DESIG
   assert.match(ruleBody(".ui-field"), /flex-direction:\s*column/);
   const label = ruleBody(".ui-field-label");
   assert.match(label, /font-size:\s*var\(--text-xs\)/);
-  assert.match(label, /color:\s*var\(--fg-muted\)/);
+  assert.match(label, /color:\s*var\(--muted-foreground\)/);
   assert.match(label, /font-weight:\s*600/);
-  assert.match(ruleBody(".ui-field-hint"), /color:\s*var\(--fg-muted\)/);
-  assert.match(ruleBody(".ui-field-error"), /color:\s*var\(--danger\)/);
+  assert.match(ruleBody(".ui-field-hint"), /color:\s*var\(--muted-foreground\)/);
+  assert.match(ruleBody(".ui-field-error"), /color:\s*var\(--destructive\)/);
 });
 
 test("検索欄は枠の中に虫眼鏡と線の無い欄を並べ、高さは 44px から（DESIGN.md 3.7）", () => {
@@ -191,5 +191,5 @@ test("Banner は文とボタンを折り返して並べ、danger は枠を赤に
   assert.match(r, /flex-wrap:\s*wrap/);
   assert.match(r, /border:\s*1px solid var\(--border\)/);
   assert.doesNotMatch(r, /margin/);
-  assert.match(ruleBody('.ui-banner[data-kind="danger"]'), /border-color:\s*var\(--danger\)/);
+  assert.match(ruleBody('.ui-banner[data-kind="danger"]'), /border-color:\s*var\(--destructive\)/);
 });

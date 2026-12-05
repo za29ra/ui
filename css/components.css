@@ -56,7 +56,7 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--bg-raised);
+  background: var(--card);
   cursor: pointer;
   transition: background-color var(--duration-fast);
 }
@@ -69,7 +69,7 @@
 /* hover はマウスのときだけ（タッチで押したあとに色を残さない）。地の無いボタン（アプリが background を決めたもの）には付かない */
 @media (hover: hover) {
   :where(button:not(:disabled):hover) {
-    background: var(--bg-hover);
+    background: var(--accent);
   }
 }
 
@@ -79,26 +79,26 @@
 
 /* 主の操作（その画面に 1 つ） */
 :where(button.ui-primary) {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-fg);
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 @media (hover: hover) {
   :where(button.ui-primary:not(:disabled):hover) {
-    background: var(--accent);
+    background: var(--primary);
     filter: brightness(1.1);
   }
 }
 
 :where(button.ui-primary:not(:disabled):active) {
-  background: var(--accent);
+  background: var(--primary);
   filter: brightness(0.9);
 }
 
 /* 壊す操作 */
 :where(button.ui-danger) {
-  color: var(--danger);
+  color: var(--destructive);
 }
 
 /* アイコンだけ（aria-label 必須）。押せる大きさは 44px */
@@ -127,7 +127,7 @@
   padding: var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--bg-raised);
+  background: var(--card);
 }
 
 /* iOS は 16px 未満の入力欄に入ると拡大する */
@@ -142,7 +142,7 @@
 }
 
 :where(input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"]) {
-  border-color: var(--danger);
+  border-color: var(--destructive);
 }
 
 /* ---- Field（DESIGN.md 2.1。ラベル → 欄 → 補足 → エラーの縦積み）。ui/field の Field が組む。横に並べる形はまだ無い ---- */
@@ -155,7 +155,7 @@
 }
 
 :where(.ui-field-label) {
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
   font-size: var(--text-xs);
   font-weight: 600;
 }
@@ -163,14 +163,14 @@
 /* 欄の下の補足 */
 :where(.ui-field-hint) {
   margin: 0;
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
   font-size: var(--text-xs);
 }
 
 /* エラーの文（補足の下） */
 :where(.ui-field-error) {
   margin: 0;
-  color: var(--danger);
+  color: var(--destructive);
   font-size: var(--text-xs);
 }
 
@@ -186,17 +186,17 @@
   padding: 0 var(--space-1) 0 var(--space-2_5);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--bg-raised);
-  color: var(--fg-muted);
+  background: var(--card);
+  color: var(--muted-foreground);
 }
 
 :where(.ui-search:focus-within) {
-  border-color: var(--accent);
+  border-color: var(--ring);
 }
 
 /* キーボードで入ったときの輪（DESIGN.md 2.3 の :focus-visible の輪）。中の欄の輪は消すので、枠に出す */
 :where(.ui-search:has(> input:focus-visible)) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ring);
   outline-offset: 0;
 }
 
@@ -213,7 +213,7 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--fg);
+  color: var(--foreground);
   outline: none;
   appearance: none;
 }
@@ -304,9 +304,9 @@
 }
 
 :where(button.ui-chip[aria-pressed="true"]) {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--accent-fg);
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
 
 /* 入れ物が横に流れる（overflow）ので、外に出る輪は切れる。輪を内側に描く */
@@ -332,13 +332,13 @@
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: none;
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
   white-space: nowrap;
 }
 
 :where(.ui-tabs > button[aria-pressed="true"], .ui-tabs > button[aria-selected="true"]) {
-  border-bottom-color: var(--accent);
-  color: var(--fg);
+  border-bottom-color: var(--primary);
+  color: var(--foreground);
   font-weight: 600;
 }
 
@@ -349,7 +349,7 @@
   min-width: 1.25rem;
   padding: 0 var(--space-1_5);
   border-radius: var(--radius-full);
-  background: var(--danger);
+  background: var(--destructive);
   color: var(--danger-fg);
   font-size: var(--text-xs);
   font-weight: 600;
@@ -360,7 +360,7 @@
 /* ---- 空の状態（一覧が空のときの文。文言はアプリ） ---- */
 
 :where(.ui-empty) {
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
   text-align: center;
 }
 
@@ -368,7 +368,7 @@
 
 :where(.ui-skeleton) {
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--bg-hover) 25%, var(--border) 50%, var(--bg-hover) 75%);
+  background: linear-gradient(90deg, var(--accent) 25%, var(--border) 50%, var(--accent) 75%);
   background-size: 200% 100%;
   animation: ui-skeleton-shimmer 1.4s linear infinite;
 }
@@ -401,14 +401,14 @@
   border: none;
   border-radius: var(--radius-full);
   background: none;
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
   font-size: 0.625rem; /* ui-allow: タブバーの名前（11px にすると 390px の幅で 6 文字の名前が切れる） */
   line-height: 1.2;
 }
 
 :where(.ui-tab-item[aria-current]:not([aria-current="false"])) {
-  background: var(--bg-hover);
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -439,12 +439,12 @@
 
 @media (hover: hover) {
   :where(.ui-side-item:hover) {
-    background: var(--bg-hover);
+    background: var(--accent);
   }
 }
 
 :where(.ui-side-item[aria-current]:not([aria-current="false"])) {
-  color: var(--accent);
+  color: var(--primary);
   font-weight: 600;
 }
 
@@ -458,8 +458,8 @@
   padding: 0;
   border: none;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: var(--bg-raised);
-  color: var(--fg);
+  background: var(--popover);
+  color: var(--popover-foreground);
   /* 端までスクロールしても、後ろのページに渡さない（iOS では dialog まで一緒に動く） */
   overscroll-behavior: contain;
 }
@@ -569,7 +569,7 @@
 }
 
 :where(.ui-sheet-sub) {
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
   font-size: var(--text-md);
 }
 
@@ -706,7 +706,7 @@
 
 :where(.ui-confirm-message) {
   margin: 0;
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
 }
 
 /* ---- ポップアップ（欄やボタンに接して出す選択。位置・高さの上限・安全域は ui、幅と中身はアプリ） ---- */
@@ -724,8 +724,8 @@
   padding: var(--space-2_5);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: var(--bg-raised);
-  color: var(--fg);
+  background: var(--popover);
+  color: var(--popover-foreground);
   box-shadow: var(--shadow-lg);
   overflow: auto;
   overscroll-behavior: contain;
@@ -745,8 +745,8 @@
   padding: var(--space-1);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background: var(--bg-raised);
-  color: var(--fg);
+  background: var(--popover);
+  color: var(--popover-foreground);
   box-shadow: var(--shadow-lg);
 }
 
@@ -779,17 +779,17 @@
 /* 項目の輪郭は出さず、背景で示す */
 :where(.ui-menu-list > :is(button, a):focus-visible) {
   outline: none;
-  background: var(--bg-hover);
+  background: var(--accent);
 }
 
 @media (hover: hover) {
   :where(.ui-menu-list > :is(button:not(:disabled), a):hover) {
-    background: var(--bg-hover);
+    background: var(--accent);
   }
 }
 
 :where(.ui-menu-list > button.ui-danger) {
-  color: var(--danger);
+  color: var(--destructive);
 }
 
 /* popover のメニュー: <dialog popover> の既定（全面・中央寄せ）を外し、アンカー（開いたボタンか、右クリックの位置）の下に置く。
@@ -845,7 +845,7 @@
 
 :where(.ui-menu-check[aria-pressed="true"])::after {
   --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l3 3 5-6.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background: var(--accent);
+  background: var(--primary);
   -webkit-mask: var(--glyph) center / contain no-repeat;
   mask: var(--glyph) center / contain no-repeat;
 }
@@ -861,12 +861,12 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: var(--bg-raised);
+  background: var(--card);
   font-size: var(--text-md);
 }
 
 :where(.ui-banner[data-kind="danger"]) {
-  border-color: var(--danger);
+  border-color: var(--destructive);
 }
 
 /* 文が狭くなりすぎたら、ボタンを下の行に送る */
@@ -987,8 +987,8 @@
 }
 
 :where(.ui-pull[data-state="ready"] .ui-pull-circle) {
-  color: var(--accent-fg);
-  background: var(--accent);
+  color: var(--primary-foreground);
+  background: var(--primary);
 }
 
 :where(.ui-pull-spinner) {
@@ -1045,7 +1045,7 @@
 /* 設定の説明文。折り返すときは、短い行を残さない・文節の途中で切らない */
 :where(.ui-settings-note) {
   margin: var(--space-2) 0 0;
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
   text-wrap: pretty;
   word-break: auto-phrase;
 }
@@ -1066,7 +1066,7 @@
 }
 
 :where(.ui-segmented button[aria-pressed="true"]) {
-  background: var(--bg-hover);
+  background: var(--accent);
   font-weight: 600;
 }
 
@@ -1083,14 +1083,14 @@
   flex-direction: column;
   gap: var(--space-1_5);
   padding: var(--space-2);
-  background: var(--bg-raised);
+  background: var(--card);
   border: 2px solid var(--border);
   border-radius: var(--radius-lg);
   cursor: pointer;
 }
 
 :where(.ui-theme-card:has(input:checked)) {
-  border-color: var(--accent);
+  border-color: var(--primary);
 }
 
 /* ラジオは見えなくする（カード全体が押せる。キーボードでは見えるよう、フォーカスはカードに出す） */
@@ -1101,7 +1101,7 @@
 }
 
 :where(.ui-theme-card:has(input:focus-visible)) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
@@ -1118,7 +1118,7 @@
 /* 選んだ印（ui-ico-check）。選んだカードだけ見せる */
 :where(.ui-theme-card-check) {
   display: flex;
-  color: var(--accent);
+  color: var(--primary);
   visibility: hidden;
 }
 
@@ -1127,7 +1127,7 @@
 }
 
 :where(.ui-theme-card:hover) {
-  border-color: var(--fg-muted);
+  border-color: var(--muted-foreground);
 }
 
 /* 見本の枠: そのテーマの色で描く（data-theme）。中身はアプリ */
@@ -1136,21 +1136,21 @@
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-2);
-  color: var(--fg);
-  background: var(--bg);
+  color: var(--foreground);
+  background: var(--background);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
 }
 
 /* 通知の状態。色とアイコンでも見分けられるようにする */
 :where(.ui-push-status) {
-  --state: var(--fg-muted);
+  --state: var(--muted-foreground);
   display: flex;
   align-items: flex-start;
   gap: var(--space-3);
   margin: var(--space-2) 0 var(--space-3);
   padding: var(--space-3) var(--space-4);
-  background: color-mix(in srgb, var(--state) 10%, var(--bg));
+  background: color-mix(in srgb, var(--state) 10%, var(--background));
   border: 1px solid color-mix(in srgb, var(--state) 45%, var(--border));
   border-left: 4px solid var(--state);
   border-radius: var(--radius-md);
@@ -1161,7 +1161,7 @@
 }
 
 :where(.ui-push-status[data-state="denied"]) {
-  --state: var(--danger);
+  --state: var(--destructive);
 }
 
 :where(.ui-push-status[data-state="unsupported"], .ui-push-status[data-state="needs-install"]) {
@@ -1184,6 +1184,6 @@
 }
 
 :where(.ui-push-status-detail) {
-  color: var(--fg-muted);
+  color: var(--muted-foreground);
   font-size: var(--text-sm);
 }

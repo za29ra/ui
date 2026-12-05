@@ -17,26 +17,26 @@
       /* 見本の並べ方だけ（部品の見た目は components.css） */
       .g-page { display: grid; gap: var(--space-6); max-width: 720px; margin: 0 auto; padding: var(--space-4) var(--gutter); }
       .g-section { display: grid; gap: var(--space-2); }
-      .g-section > h2 { margin: 0; font-size: var(--text-sm); color: var(--fg-muted); }
+      .g-section > h2 { margin: 0; font-size: var(--text-sm); color: var(--muted-foreground); }
       .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
       .g-col { display: grid; gap: var(--space-2); max-width: 360px; }
-      .g-tabbar { display: flex; max-width: 420px; padding: var(--space-1); gap: var(--space-0_5); border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--bg-raised); }
+      .g-tabbar { display: flex; max-width: 420px; padding: var(--space-1); gap: var(--space-0_5); border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--card); }
       .g-tabbar .ui-ico { width: 24px; height: 24px; }
-      .g-side { display: grid; gap: var(--space-0_5); width: 220px; padding: var(--space-2); background: var(--bg-sunken); }
+      .g-side { display: grid; gap: var(--space-0_5); width: 220px; padding: var(--space-2); background: var(--muted); }
       .g-side .ui-badge { margin-left: auto; }
       .g-static { position: static; }
       /* 見本のトーストは消さない（撮るたびに消えないように） */
       .g-static .ui-toast { animation: none; }
       /* テーマの見本の中身（アプリが preview で描くもの）の代わり */
       .g-tp-bar, .g-tp-row { display: block; height: 8px; border-radius: var(--radius-sm); }
-      .g-tp-bar { width: 70%; background: var(--fg); }
-      .g-tp-row { background: var(--bg-hover); }
+      .g-tp-bar { width: 70%; background: var(--foreground); }
+      .g-tp-row { background: var(--accent); }
       .g-icons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
-      .g-icons > span { display: inline-flex; align-items: center; gap: var(--space-1_5); font-size: var(--text-sm); color: var(--fg-muted); }
-      .g-icons .ui-ico { color: var(--fg); }
+      .g-icons > span { display: inline-flex; align-items: center; gap: var(--space-1_5); font-size: var(--text-sm); color: var(--muted-foreground); }
+      .g-icons .ui-ico { color: var(--foreground); }
       .g-menu-row { display: flex; align-items: center; gap: var(--space-2); }
       .g-menu-row > :last-child { margin-left: auto; }
-      .g-context { display: grid; place-items: center; height: 96px; border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--fg-muted); font-size: var(--text-sm); }
+      .g-context { display: grid; place-items: center; height: 96px; border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--muted-foreground); font-size: var(--text-sm); }
       .g-skeleton-row { display: flex; gap: var(--space-3); align-items: center; }
       .g-surfaces { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
       .g-surfaces > * { position: static; }

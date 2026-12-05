@@ -6,7 +6,7 @@
 
 | 層 | 方針 | 置き場所 |
 |---|---|---|
-| デザイントークン（色の役割・文字・余白・角丸・影・動き） | 統一。標準テーマのアクセントだけアプリ別 | `ui` |
+| デザイントークン（色の役割・文字・余白・角丸・影・動き） | 統一。標準テーマの主の色（`--primary`）だけアプリ別 | `ui` |
 | 基本コンポーネント（ボタン・入力・ダイアログ・シート・トースト・メニュー・空の状態など） | 統一 | `ui` |
 | 操作の文法（閉じ方・決定・削除と取り消し・スワイプ・検索・設定の構成） | 統一 | この文書 |
 | PWA の状態（新しい版・ログイン切れ・オフライン・通知） | 統一 | `pwa-kit` |
@@ -17,7 +17,7 @@
 
 ## 1. デザイントークン
 
-すべて CSS のカスタムプロパティ。`ui/tokens.css` が定義し、アプリは `styles.css` の先頭で読む（6 章）。名前は見た目ではなく役割で付ける（`--fg-muted` であって `--gray-500` ではない）。
+すべて CSS のカスタムプロパティ。`ui/tokens.css` が定義し、アプリは `styles.css` の先頭で読む（6 章）。名前は見た目ではなく役割で付ける（`--muted-foreground` であって `--gray-500` ではない）。色の名前は shadcn/ui にそろえる（v0.8.0。旧い名前との対応は 1.2 の終わり）。
 
 ### 1.1 テーマ
 
@@ -36,24 +36,35 @@
 
 ### 1.2 色
 
+色の名前は [shadcn/ui のテーマ](https://ui.shadcn.com/docs/theming) にそろえる。`-foreground` で終わるものは、同じ名前の面の上の文字。
+
 | トークン | 用途 |
 |---|---|
-| `--bg` | 画面の地 |
-| `--bg-raised` | 地から一段上がった面（カード・シート・ダイアログ・メニュー・入力欄） |
-| `--bg-sunken` | 地より一段沈んだ面（サイドバーの地・コード・引用）。**地より暗い（ライトでもダークでも）** |
-| `--bg-hover` | 押せるものの hover・押している間 |
-| `--bg-selected` | 選んでいる行・項目・タブ |
-| `--fg` | 文字 |
-| `--fg-muted` | 補足の文字（時刻・件数・説明・placeholder） |
-| `--fg-faint` | 無効の表示と飾りだけ（読ませる文字には使わない。1.9） |
+| `--background` / `--foreground` | 画面の地 / 文字 |
+| `--card` / `--card-foreground` | 地から一段上がった面（カード・入力欄・ボタン） / その上の文字 |
+| `--popover` / `--popover-foreground` | 浮かぶ面（シート・ダイアログ・メニュー・ポップアップ） / その上の文字 |
+| `--primary` | 主の色（主ボタン・選択の印・リンク） |
+| `--primary-foreground` | `--primary` の面の上の文字（`--primary` と 4.5:1 以上） |
+| `--secondary` / `--secondary-foreground` | 二番目の面（今は `--accent` と同じ値） / その上の文字 |
+| `--muted` | 地より一段沈んだ面（サイドバーの地・コード・引用）。**地より暗い（ライトでもダークでも）** |
+| `--muted-foreground` | 補足の文字（時刻・件数・説明・placeholder） |
+| `--accent` / `--accent-foreground` | 押せるものの hover・押している間の地 / その上の文字。**v0.8.0 で意味が変わった**（旧い `--accent` は今の `--primary`） |
+| `--destructive` | 危険な操作・正しくない値・エラーの文 |
 | `--border` | 線・区切り |
-| `--accent` | アクセント（主ボタン・選択の印・リンク・フォーカスの輪） |
-| `--accent-fg` | `--accent` の面の上の文字（`--accent` と 4.5:1 以上） |
-| `--accent-soft` | アクセントを薄くした面（選んでいるカードなど）。`color-mix(in srgb, var(--accent) 14%, var(--bg))` |
-| `--danger` | 危険な操作・正しくない値・エラーの文 |
-| `--danger-fg` | `--danger` の面の上の文字（件数のバッジなど。`--danger` と 4.5:1 以上） |
-| `--success` | 済んだ・うまくいった |
+| `--input` | 入力欄の線（今は `--border` と同じ値） |
+| `--ring` | フォーカスの輪（既定は `--primary` と同じ値。1.6） |
 | `--warning` | 注意（使えない・設定が要る） |
+| `--warning-foreground` | `--warning` の面の上の文字（`--warning` と 4.5:1 以上） |
+
+shadcn に無いもの（行き先は部品を作り替えるときに決める）:
+
+| トークン | 用途 |
+|---|---|
+| `--bg-selected` | 選んでいる行・項目・タブ |
+| `--fg-faint` | 無効の表示と飾りだけ（読ませる文字には使わない。1.9） |
+| `--accent-soft` | 主の色を薄くした面（選んでいるカードなど）。`color-mix(in srgb, var(--primary) 14%, var(--background))` |
+| `--danger-fg` | `--destructive` の面の上の文字（件数のバッジなど。`--destructive` と 4.5:1 以上） |
+| `--success` | 済んだ・うまくいった |
 | `--toast-bg` / `--toast-fg` | トースト（地と逆の明るさ） |
 | `--scrim` | モーダルの背景の幕 |
 | `--on-media` | 画像・動画・色の面の上に、テーマによらず白で置くもの（画像の上の文字、スイッチのつまみ） |
@@ -64,23 +75,26 @@
 
 | トークン | light | dark |
 |---|---|---|
-| `--bg` | `#f7f6f2` | `#16181c` |
-| `--bg-raised` | `#ffffff` | `#1f2228` |
-| `--bg-sunken` | `#efede7` | `#121418` |
-| `--bg-hover` | `#ecebe5` | `#2a2e35` |
+| `--background` | `#f7f6f2` | `#16181c` |
+| `--foreground`・`--card-foreground`・`--popover-foreground`・`--secondary-foreground`・`--accent-foreground` | `#1f2328` | `#e6e6e6` |
+| `--card`・`--popover` | `#ffffff` | `#1f2228` |
+| `--secondary`・`--accent` | `#ecebe5` | `#2a2e35` |
+| `--muted` | `#efede7` | `#121418` |
+| `--muted-foreground` | `#5f6672` | `#9ca3af` |
 | `--bg-selected` | `#e2dfd6` | `#33373f` |
-| `--fg` | `#1f2328` | `#e6e6e6` |
-| `--fg-muted` | `#5f6672` | `#9ca3af` |
 | `--fg-faint` | `#9ca3af` | `#6b7280` |
-| `--border` | `#dcdad3` | `#30343b` |
-| `--danger` | `#c92a2a` | `#ff6b6b` |
+| `--border`・`--input` | `#dcdad3` | `#30343b` |
+| `--destructive` | `#c92a2a` | `#ff6b6b` |
 | `--danger-fg` | `#ffffff` | `#16181c` |
 | `--success` | `#2b8a3e` | `#51cf66` |
 | `--warning` | `#d9480f` | `#ff8a5c` |
+| `--warning-foreground` | `#000000` | `#16181c` |
 | `--toast-bg` / `--toast-fg` | `#1f2328` / `#ffffff` | `#e6e6e6` / `#16181c` |
 | `--scrim` | `rgb(0 0 0 / 0.35)` | `rgb(0 0 0 / 0.5)` |
 
-`--accent` と `--accent-fg` はアプリ別（1.8）。`ui/tokens.css` は、アプリが書かなかったときの既定（light `#2f5d8a` / `#ffffff`、dark `#8cb4d8` / `#0b1d28`）を持つ。
+`--primary` と `--primary-foreground`（と `--ring`）はアプリ別（1.8）。`ui/tokens.css` は、アプリが書かなかったときの既定（light `#2f5d8a` / `#ffffff`、dark `#8cb4d8` / `#0b1d28`。`--ring` は `--primary` と同じ値）を持つ。
+
+- default-light の `--warning` の上では、白は 4.30:1 で届かないので、`--warning-foreground` は黒にする（4.88:1）。
 
 #### Catppuccin のテーマ
 
@@ -88,27 +102,46 @@
 
 | トークン | パレットの色 | style guide の役割 |
 |---|---|---|
-| `--bg` | base | Background Pane |
-| `--bg-raised` | base | （地と同じ。線と影で分ける） |
-| `--bg-sunken` | mantle | Secondary Panes |
-| `--bg-hover` | surface0 | Surface Elements |
+| `--background` | base | Background Pane |
+| `--card`・`--popover` | base | （地と同じ。線と影で分ける） |
+| `--muted` | mantle | Secondary Panes |
+| `--secondary`・`--accent` | surface0 | Surface Elements |
 | `--bg-selected` | overlay2 を 25% で base に重ねた色（`color-mix`） | Selection Background |
-| `--fg` | text | Body Copy |
-| `--fg-muted` | subtext0 | Sub-Headlines, Labels |
+| `--foreground`・`--card-foreground`・`--popover-foreground`・`--secondary-foreground`・`--accent-foreground` | text | Body Copy |
+| `--muted-foreground` | subtext0 | Sub-Headlines, Labels |
 | `--fg-faint` | overlay1 | Subtle |
-| `--border` | surface0 | Surface Elements |
-| `--accent` | mauve（**全アプリ共通**。アプリ別のアクセントは標準テーマだけ） | |
-| `--accent-fg` | base | |
-| `--danger` | red | Errors |
+| `--border`・`--input` | surface0 | Surface Elements |
+| `--primary`・`--ring` | mauve（**全アプリ共通**。アプリ別の主の色は標準テーマだけ） | |
+| `--primary-foreground` | base | |
+| `--destructive` | red | Errors |
 | `--danger-fg` | base | |
 | `--success` | green | Success |
 | `--warning` | peach | |
+| `--warning-foreground` | base | |
 | `--toast-bg` / `--toast-fg` | text / base | |
 | `--scrim` と影（1.6） | テーマの `color-scheme`（latte はライト、ほかはダーク）の値 | |
 
 - `--bg-selected` の Selection Background は、公式では文字の選択の色。それを選んでいる項目の面に転用している。
-- `--bg-hover` と `--border` はどちらも surface0 で同じ色になる。線のある行に hover すると線が地に溶けるが、hover の間だけなので許す。
+- `--accent`（hover の地）と `--border` はどちらも surface0 で同じ色になる。線のある行に hover すると線が地に溶けるが、hover の間だけなので許す。
 - 値はパレットのまま使う。1.9 の基準に届かない組（latte の subtext0 on base 4.37:1、green on base 2.96:1、peach on base 2.64:1 など）は、公式の配色を優先した例外とする。
+
+#### 旧い名前（v0.7.0 まで）
+
+v0.8.0 で色の名前を shadcn/ui にそろえた。旧い名前は、アプリのために別名（`--bg: var(--background)` など）として `ui/tokens.css` に残し、v1.0.0 で消す。`ui` の中（CSS・部品・見本）は新しい名前だけを使う。
+
+| 旧い名前 | 新しい名前 |
+|---|---|
+| `--bg` | `--background` |
+| `--bg-raised` | `--card`（浮かぶ面は `--popover`） |
+| `--bg-sunken` | `--muted` |
+| `--bg-hover` | `--accent` |
+| `--fg` | `--foreground` |
+| `--fg-muted` | `--muted-foreground` |
+| `--accent`（主の色） | `--primary`（フォーカスの輪は `--ring`）。**別名は無い**: `--accent` は hover の地（shadcn の意味）になった |
+| `--accent-fg` | `--primary-foreground` |
+| `--danger` | `--destructive` |
+
+`--border`・`--warning` は名前も意味も変わらない。
 
 ### 1.3 文字
 
@@ -156,10 +189,14 @@
 
 | トークン | 値 | 用途 |
 |---|---|---|
-| `--radius-sm` | 4px | チップの中・小さな印・入力の中の部品 |
-| `--radius-md` | 8px | ボタン・入力欄・カード・メニュー |
-| `--radius-lg` | 12px | シート・ダイアログ・大きなカード |
+| `--radius` | `0.625rem`（10px） | 角丸の基準（shadcn の既定）。ほかの段階はここから計算する |
+| `--radius-sm` | `calc(var(--radius) * 0.6)`（6px） | チップの中・小さな印・入力の中の部品 |
+| `--radius-md` | `calc(var(--radius) * 0.8)`（8px） | ボタン・入力欄・カード・メニュー |
+| `--radius-lg` | `var(--radius)`（10px） | シート・ダイアログ・大きなカード |
+| `--radius-xl` | `calc(var(--radius) * 1.4)`（14px） | （まだ使っていない。shadcn にそろえて置く） |
 | `--radius-full` | 999px | 丸いボタン・ピル |
+
+v0.8.0 で shadcn と同じ計算にした。`--radius-sm` は 4px から 6px に、`--radius-lg` は 12px から 10px に変わった。
 
 枠の内側に接する角丸（隙間や線をはさんで枠の中に置いた部品）は、**外の角丸から隙間を引いた値**にして同心にする。値は `calc()` でトークンから書く。
 
@@ -174,7 +211,7 @@
 | `--shadow-md` | `0 4px 16px rgb(0 0 0 / 0.18)` | `0 4px 16px rgb(0 0 0 / 0.5)` | メニュー・ポップアップ・トースト |
 | `--shadow-lg` | `0 8px 24px rgb(0 0 0 / 0.22)` | `0 8px 24px rgb(0 0 0 / 0.55)` | ダイアログ・シート |
 
-フォーカスの輪は `outline: 2px solid var(--accent); outline-offset: 2px`（`:focus-visible` だけ）。
+フォーカスの輪は `outline: 2px solid var(--ring); outline-offset: 2px`（`:focus-visible` だけ）。枠に出す輪（検索欄の `:focus-within` の線など）も `--ring`。
 
 ### 1.7 動きと時間
 
@@ -192,19 +229,21 @@
 - `prefers-reduced-motion: reduce` では、出入りの動きを止める（色の変化は残してよい）。ただしトーストの時間（`animation-delay`）は変えない（変えるとトーストが消えなくなるか、すぐ消える）。止めるのは消える動きの長さだけ。止めるのは各部品の CSS で行い、全体に一律の規則（`* { transition-duration: … }` など）は置かない（`transition` の無い要素まで動かしてしまうため）。
 - くるくる回る・明滅する繰り返しの周期は、その `@keyframes` を使う部品の CSS で決める（`ui` でもアプリでも。5.1 で許す）。
 
-### 1.8 アプリ別のアクセントとドメインの色
+### 1.8 アプリ別の主の色とドメインの色
 
 アプリは、`ui` の CSS を読んだあとに、自分の `styles.css` で次だけを足す・上書きする。
 
 ```css
-/* 標準テーマのアクセント。:root を付けない（付けると、あとに読むこの規則が Catppuccin のテーマにも勝ち、mauve が消える） */
+/* 標準テーマの主の色。:root を付けない（付けると、あとに読むこの規則が Catppuccin のテーマにも勝ち、mauve が消える） */
 [data-theme="default-light"] {
-  --accent: #0f6e6e;
-  --accent-fg: #ffffff;
+  --primary: #0f6e6e;
+  --primary-foreground: #ffffff;
+  --ring: #0f6e6e;
 }
 [data-theme="default-dark"] {
-  --accent: #7fcfcf;
-  --accent-fg: #0b2424;
+  --primary: #7fcfcf;
+  --primary-foreground: #0b2424;
+  --ring: #7fcfcf;
 }
 
 /* ドメインの色: 標準テーマは light-dark()、Catppuccin はテーマごとにパレットの色 */
@@ -218,12 +257,14 @@
 [data-theme="mocha"] { --marker: #fab387; }
 ```
 
-アクセントの値（標準テーマの `--accent` と `--accent-fg`）は、各アプリの側で決めて書く。`ui` には置かない。`--accent-fg` は `--accent` の上で 4.5:1 以上にする。
+主の色の値（標準テーマの `--primary` と `--primary-foreground`）は、各アプリの側で決めて書く。`ui` には置かない。`--primary-foreground` は `--primary` の上で 4.5:1 以上にする。フォーカスの輪を主の色に合わせるなら `--ring` も同じ値にする（書かなければ `ui` の既定の青のまま）。
+
+**旧い `--accent` を上書きしない。** v0.8.0 から `--accent` は hover の地なので、上書きすると押せるものの hover の地が主の色になる。v0.7.0 以前の書き方（`--accent`・`--accent-fg`）は、`--primary`・`--primary-foreground` に読み替える（README の「版」）。
 
 決まり:
 
-- **テーマで変わる値（アクセント・ドメインの色）の上書きに `:root` だけのセレクタを使わない**（`data-theme` は常に付いている）。テーマで変わらない値（レイアウトの `--side-w` など）は `:root` に置いてよい。
-- ドメインの色は、共通のトークンと同じ名前を付けない。共通の役割（`--danger` など）で足りるなら、そちらを使う。
+- **テーマで変わる値（主の色・ドメインの色）の上書きに `:root` だけのセレクタを使わない**（`data-theme` は常に付いている）。テーマで変わらない値（レイアウトの `--side-w` など）は `:root` に置いてよい。
+- ドメインの色は、共通のトークンと同じ名前を付けない。共通の役割（`--destructive` など）で足りるなら、そちらを使う。
 - ドメインの色は 6 テーマのすべてで決める。Catppuccin のテーマでは、パレットの名前の付いた色（peach・blue など）から選ぶ。対応する色がパレットに無いもの（茶・灰など）や、数が多くパレットに割り当てきれないもの（カテゴリの色など）は、`light-dark()` のままでよい。その場合はアプリの例外に理由を書く。
 - ドメインの色にも 1.9 のコントラストの基準を当てる。
 - アプリの `CLAUDE.md` の「このアプリの例外」に、名前と理由を列挙する。
@@ -234,17 +275,19 @@
 
 | 組 | 基準 |
 |---|---|
-| `--fg` on `--bg`・`--bg-raised`・`--bg-sunken`・`--bg-hover`・`--bg-selected` | 4.5:1 以上 |
-| `--fg-muted` on `--bg`・`--bg-raised`・`--bg-sunken`・`--bg-hover` | 4.5:1 以上（選んでいる行の補足の文字は `--fg` にするか、基準の外として薄さを許す） |
-| `--accent-fg` on `--accent` | 4.5:1 以上 |
-| `--danger` on `--bg`・`--bg-raised`（エラーの文） | 4.5:1 以上 |
-| `--danger-fg` on `--danger` | 4.5:1 以上 |
-| `--accent`・`--success`・`--warning`・`--danger` on `--bg`（アイコン・状態の印・選択の印） | 3:1 以上 |
+| `--foreground` on `--background`・`--card`・`--muted`・`--accent`・`--bg-selected` | 4.5:1 以上 |
+| `--muted-foreground` on `--background`・`--card`・`--muted`・`--accent` | 4.5:1 以上（選んでいる行の補足の文字は `--foreground` にするか、基準の外として薄さを許す） |
+| `--card-foreground` on `--card`、`--popover-foreground` on `--popover`、`--secondary-foreground` on `--secondary`、`--accent-foreground` on `--accent` | 4.5:1 以上 |
+| `--primary-foreground` on `--primary` | 4.5:1 以上 |
+| `--warning-foreground` on `--warning` | 4.5:1 以上 |
+| `--destructive` on `--background`・`--card`（エラーの文） | 4.5:1 以上 |
+| `--danger-fg` on `--destructive` | 4.5:1 以上 |
+| `--primary`・`--success`・`--warning`・`--destructive` on `--background`（アイコン・状態の印・選択の印） | 3:1 以上 |
 | `--toast-fg` on `--toast-bg` | 4.5:1 以上 |
 
-- `--success` と `--warning` は文字には使わない（印・アイコン・線だけ）。済んだことや注意を文で言うときは `--fg`。
+- `--success` と `--warning` は文字には使わない（印・アイコン・線だけ）。済んだことや注意を文で言うときは `--foreground`。
 - `--fg-faint` と `--border` は基準の外（無効の表示・飾り・区切り）。入力欄は線だけでなく、ラベルと置き場所で欄と分かるようにする。
-- `ui` のテストは、この表の組を標準テーマの値で検査する。アプリのアクセントとドメインの色は、アプリのテストで `ui` の検査の関数を呼んで確かめる。
+- `ui` のテストは、この表の組を標準テーマの値で検査する。アプリの主の色とドメインの色は、アプリのテストで `ui` の検査の関数を呼んで確かめる。
 
 ### 1.10 トークンにしないもの
 
@@ -275,7 +318,7 @@
 | 部品 | class | 使うとき | 使わないとき |
 |---|---|---|---|
 | **Button** | 要素の `button`。種類は `.ui-primary`・`.ui-danger`・`.ui-icon`・`.ui-text` | 操作 1 つ。種類は `primary`（その画面の主な操作。1 つだけ）・既定・`danger`（消す・購読をやめるなどの壊す操作）・`icon`（アイコンだけ。`aria-label` 必須）・`text`（地のない文字だけ） | 移動だけなら `<a>`（Button の見た目にしない） |
-| **Field** | 欄は要素の `input`・`select`・`textarea`。ラベルとの組は `ui/field` の `Field`（`.ui-field`・`.ui-field-label`・`.ui-field-hint`・`.ui-field-error`）: ラベル（`--text-xs`・`--fg-muted`・太さ 600）→ 欄 → 補足 → エラーの縦積み。欄は children の関数で受け取り、渡された `id`・`aria-describedby`・`aria-invalid` を付ける。ラベルは `<label for>` で、欄を中に入れない。チップの並びなど欄でないものは `group`（`role="group"` とラベルの名前。補足とエラーは group の `aria-describedby`）。横に並べる形はまだ無い。検索欄は `.ui-search`（虫眼鏡の `ui-ico-search` と線の無い欄。中に消すボタンを置ける。フォーカスの輪は枠の外に出す）で、欄には `ui/field` の `SEARCH_INPUT` を広げる | 入力欄・`select`・`textarea`・検索欄。ラベル・補足・エラーの並びが共通 | — |
+| **Field** | 欄は要素の `input`・`select`・`textarea`。ラベルとの組は `ui/field` の `Field`（`.ui-field`・`.ui-field-label`・`.ui-field-hint`・`.ui-field-error`）: ラベル（`--text-xs`・`--muted-foreground`・太さ 600）→ 欄 → 補足 → エラーの縦積み。欄は children の関数で受け取り、渡された `id`・`aria-describedby`・`aria-invalid` を付ける。ラベルは `<label for>` で、欄を中に入れない。チップの並びなど欄でないものは `group`（`role="group"` とラベルの名前。補足とエラーは group の `aria-describedby`）。横に並べる形はまだ無い。検索欄は `.ui-search`（虫眼鏡の `ui-ico-search` と線の無い欄。中に消すボタンを置ける。フォーカスの輪は枠の外に出す）で、欄には `ui/field` の `SEARCH_INPUT` を広げる | 入力欄・`select`・`textarea`・検索欄。ラベル・補足・エラーの並びが共通 | — |
 | **Switch** | `input[type="checkbox"].ui-switch`、行は `.ui-switch-row` | すぐ反映されるオン・オフ（設定） | 保存ボタンのあるフォームの中ではチェックボックス |
 | **Dialog** | `ui/modal` の `Modal`（`dialog.ui-sheet`。2.2 の `html.dialogs` でダイアログの形）。下のボタンは `ui/confirm` の `DialogActions`（`.ui-dialog-actions`） | 画面の真ん中に重ねる小さな画面（確認・短い入力） | 長い編集はシート |
 | **Sheet** | `ui/modal` の `Modal`（`dialog.ui-sheet`。シートの振る舞いは `sheet`、既定 `true`）・`SheetClose`（`button.ui-icon.ui-sheet-close`）。骨格は `ui/sheet-frame` の `SheetFrame`（`.ui-sheet-frame`・`.ui-sheet-head`・`.ui-sheet-title`・`.ui-sheet-sub`・`.ui-sheet-main`・`.ui-sheet-foot`）。閉じる操作の判定は `ui/modal-rules` | 編集や選択の画面。狭い画面では下から、広い画面（2.2）ではダイアログになる | 選ぶだけの短い一覧は、広い画面では Popup |
@@ -289,7 +332,7 @@
 | **Icon** | `span.ui-ico`（土台）に `ui-ico-<名前>`（`ui` のアイコン）か、アプリのアイコンの class を足す | アイコン（2.5） | — |
 | **NavItem** | `.ui-tab-item`（タブバー）・`.ui-side-item`（サイドナビ） | サイドナビ・タブバー・ドロワーの項目（アイコン・名前・選択中・バッジ） | ナビの構成はアプリ別 |
 | **Skeleton** | `.ui-skeleton`（棒の見た目と動き。並べ方はアプリ） | 読み込み中の形（灰色の棒の見た目と動き）。並べ方はアプリ別 | すぐ出るもの（0.3 秒以内）には出さない |
-| **Empty** | `.ui-empty` | 一覧が空のときの文（中央・`--fg-muted`）。文言はアプリ別 | — |
+| **Empty** | `.ui-empty` | 一覧が空のときの文（中央・`--muted-foreground`）。文言はアプリ別 | — |
 | **Banner** | `ui/banner` の `Banner`（`.ui-banner`・`.ui-banner-text`・`.ui-banner-actions`、赤い枠は `data-kind="danger"`）。文とボタン（既定の見た目）を横に並べ、狭ければボタンを下の行に送る。`role="alert"`。置き場所は画面の上か、食い違った中身の上（置き場所はアプリ。ui は外の余白も位置も決めない） | 選ぶまで消せない、操作の付いた知らせ（ほかの端末との食い違いなど。4 章） | 時間で消えてよいものは Toast |
 | **PullRefresh** | `ui/pull-refresh` の `PullRefresh`。見た目は `.ui-pull`（状態は `data-state`）。引ける幅（`media`）と、引かない状態（`block`）・流れる枠（`scroller`）はアプリが渡す | 下へ引いて読み直す（3.6） | — |
 | **SettingsLayout** | `ui/settings` の `SettingsLayout`（`.ui-settings`・`.ui-settings-body`。タブは `.ui-tabs`）。開いている項目と URL の結び付けはアプリ | 設定の画面の枠（3.8） | — |
@@ -313,13 +356,13 @@
 
 | 状態 | 見た目 | 振る舞い |
 |---|---|---|
-| hover | 地を `--bg-hover`（`primary` は `filter: brightness(1.1)`）。地の無いボタン（アプリが `background: none` にしたもの）には付かない | マウスのときだけ |
+| hover | 地を `--accent`（`primary` は `filter: brightness(1.1)`）。地の無いボタン（アプリが `background: none` にしたもの）には付かない | マウスのときだけ |
 | 押している間 | 地を `--bg-selected`（`primary` は `filter: brightness(0.9)`） | — |
 | フォーカス | 輪（1.6） | `:focus-visible` だけ |
-| 選んでいる | 地を `--bg-selected`、または印に `--accent` | — |
+| 選んでいる | 地を `--bg-selected`、または印に `--primary` | — |
 | 無効 | 部品ごと `opacity: 0.5`（`primary` の上の文字も同じ割合で薄くなる） | 押せない（`disabled`）。押せない理由が分かりにくいときは、近くに文で書く |
 | 送信中 | ボタンの文言を「〜中…」にして無効にする | 二重に送らない |
-| エラーのある Field | 線と文を `--danger`、欄の下（補足の下）に理由の文 | `aria-invalid`、文は `aria-describedby`（`Field` に `error` を渡すと付く） |
+| エラーのある Field | 線と文を `--destructive`、欄の下（補足の下）に理由の文 | `aria-invalid`、文は `aria-describedby`（`Field` に `error` を渡すと付く） |
 
 `ui/base.css` が持つもの: `body` の文字（`--font-sans`・`--text-base`・`--leading-body`）、`touch-action: manipulation`（`html`・`body`・`a`・`button`。ダブルタップの拡大を止める）、`-webkit-tap-highlight-color: transparent`、フォーカスの輪（詳細度 0 なのでアプリの指定が勝つ。入力欄は `outline-offset: 0`）、スクロールバーの色、読み上げだけに残す `.ui-visually-hidden`。`box-sizing` と `prefers-reduced-motion` は持たない（アプリ・部品の側で決める）。`components.css` は、`width: 100%` にする入力欄だけ `box-sizing: border-box` にする。
 
@@ -476,7 +519,7 @@
 |---|---|
 | **新しい版がある** | sticky のトースト「新しいバージョンがあります」と「再読み込み」。勝手に読み込み直さない（読んでいる位置が消えるため）。前面に戻るたびに確かめる |
 | **ログインが切れた** | ページを読み込み直してログインに回す（続けて切れたときに繰り返さないよう、間を空ける） |
-| **オフライン・つながらない** | 常に出す表示は作らない。書き込みが失敗したら 3.5 のとおり。手元に溜めて後で送るもの（送り待ち）は、溜まっているものをその場に `--fg-muted` で出す |
+| **オフライン・つながらない** | 常に出す表示は作らない。書き込みが失敗したら 3.5 のとおり。手元に溜めて後で送るもの（送り待ち）は、溜まっているものをその場に `--muted-foreground` で出す |
 | **同期中** | 出さない（3.5） |
 | **ほかの端末と食い違った** | Banner。手元の内容を残したまま、「最新を読み込む」と「手元の内容で上書き」を置く。画面の上か、食い違った中身の上に出す（置き場所はアプリ）。使うかはアプリ別 |
 | **ホーム画面への追加** | 案内のバナーは出さない（iOS には追加を促す API がない）。ホーム画面のアプリでしか使えない通知の設定の中だけで、見出し「ホーム画面への追加が必要です」、本文「iPhone では、Safari の共有メニューから「ホーム画面に追加」して、そのアイコンから開くと通知を使えます。」を出す |
@@ -507,7 +550,7 @@ Service Worker は、共通の部分を `pwa-kit/sw` から読み（`ui/sw` は�
 
 いつでも許すもの:
 
-- **カスタムプロパティの定義そのもの**（`--accent: #0f6e6e` のように、`--` で始まる宣言の値）。アプリのアクセントとドメインの色はここに書く（1.8）。
+- **カスタムプロパティの定義そのもの**（`--primary: #0f6e6e` のように、`--` で始まる宣言の値）。アプリの主の色とドメインの色はここに書く（1.8）。
 - `border` の太さの `1px`・`2px`、`outline` の `2px`。
 - `url("data:…")` の中（アイコンの SVG の `black` など。`mask` で使うので色ではない）と、`mask` のグラデーションの `#000`。
 - 大きさ（`width`・`height`・`min-*`・`max-*`・`flex-basis` など）と位置（`top`・`left`・`inset` など）は検査しない（1.10）。
@@ -535,7 +578,7 @@ UI を変えたらこれで確かめる。
 ## 6. アプリでの使い方
 
 - `package.json` で `ui` をタグで固定して読む（`github:za29ra/ui#v<版>`）。
-- `web/src/styles.css` の先頭で `ui/tokens.css`・`ui/base.css`・`ui/components.css` の順に読み、そのあとにアプリのアクセント・ドメインの色（1.8）・レイアウトを書く。`components.css` はすべて詳細度 0 なので、アプリの規則が必ず勝つ。文脈で使う規則の多いアプリの class（シートの `.sheet` など）は残し、`ui-` の class を足して、重なる宣言だけを消してよい。
+- `web/src/styles.css` の先頭で `ui/tokens.css`・`ui/base.css`・`ui/components.css` の順に読み、そのあとにアプリの主の色・ドメインの色（1.8）・レイアウトを書く。`components.css` はすべて詳細度 0 なので、アプリの規則が必ず勝つ。文脈で使う規則の多いアプリの class（シートの `.sheet` など）は残し、`ui-` の class を足して、重なる宣言だけを消してよい。
 - ロジックは `ui/<モジュール>` から読む。見た目を持たない PWA の処理（2.6 で非推奨と書いたもの）は `pwa-kit/<モジュール>` から読む。純粋な関数（`modal-rules`・`popup-rules`・`menu-rules`・`toast-state` など）と、フック・部品（`toast`・`pull-refresh`・`modal`・`popup`・`sheet-frame`・`confirm`・`settings`・`menu`・`field`・`banner`）はファイルが別なので、アプリの `node --test` は純粋な関数だけを読める。
 - 部品はアプリの class を `class` で受けて、`ui-` の class の後ろに足す。部品のアイコンは `ui-ico-*`（2.5）。
 - アプリの `CLAUDE.md` は、**`node_modules/ui/DESIGN.md`**（固定した版と同じ文書）を参照し、「このアプリの例外」（ドメインの色・段階にない大きさ・レイアウトの境目・使わない部品とその理由）を書く。
