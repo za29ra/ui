@@ -5,6 +5,7 @@
  */
 import { useEffect, useState } from "preact/hooks";
 import { DARK_QUERY, loadThemePrefs, resolveTheme, saveThemePrefs } from "./theme.js";
+/** @deprecated pwa-kit/use-theme を使う。v1.0.0 で消す */
 export function useTheme(app, storage) {
     const [prefs, setPrefs] = useState(() => loadThemePrefs(app, storage));
     const [systemDark, setSystemDark] = useState(() => matchMedia(DARK_QUERY).matches);

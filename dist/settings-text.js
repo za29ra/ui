@@ -1,4 +1,7 @@
-/** 状態ごとの見出し・説明・アイコン。説明がアプリ別のものは関数 */
+/**
+ * 状態ごとの見出し・説明・アイコン。説明がアプリ別のものは関数
+ * @deprecated pwa-kit/settings-text を使う。v1.0.0 で消す
+ */
 export const PUSH_STATES = {
     unsupported: { title: "非対応のブラウザです", detail: "このブラウザは Push 通知に対応していません。", icon: "alert" },
     "needs-install": {
@@ -10,6 +13,7 @@ export const PUSH_STATES = {
     off: { title: "通知を受け取っていません", detail: "下のスイッチで、この端末への通知を始められます。", icon: "bell-off" },
     on: { title: "通知を受け取っています", detail: (o) => o.onDetail, icon: "bell" },
 };
+/** @deprecated pwa-kit/settings-text を使う。v1.0.0 で消す */
 export function pushStateText(status, options) {
     const s = PUSH_STATES[status];
     return { title: s.title, detail: typeof s.detail === "function" ? s.detail(options) : s.detail, icon: s.icon };

@@ -3,6 +3,7 @@
  * 登録の失敗（非対応・HTTP など）は画面の動作に影響させない
  */
 import { navigatePath } from "./sw-message.js";
+/** @deprecated pwa-kit/register-sw を使う。v1.0.0 で消す */
 export function registerServiceWorker(url = "/sw.js") {
     if (!("serviceWorker" in navigator))
         return;
@@ -10,7 +11,10 @@ export function registerServiceWorker(url = "/sw.js") {
         navigator.serviceWorker.register(url).catch(() => { });
     });
 }
-/** 通知をタップしたとき、開いているウィンドウに Service Worker が遷移を頼む。解除する関数を返す */
+/**
+ * 通知をタップしたとき、開いているウィンドウに Service Worker が遷移を頼む。解除する関数を返す
+ * @deprecated pwa-kit/register-sw を使う。v1.0.0 で消す
+ */
 export function listenNavigate(isAppPath, handler) {
     if (!("serviceWorker" in navigator))
         return () => { };

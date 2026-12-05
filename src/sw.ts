@@ -4,6 +4,7 @@
  * 型は ServiceWorkerGlobalScope に頼らず、使う部分だけで受ける
  */
 
+/** @deprecated pwa-kit/sw を使う。v1.0.0 で消す */
 export interface ClientLike {
   focused: boolean;
   visibilityState: string;
@@ -11,12 +12,16 @@ export interface ClientLike {
   focus(): Promise<unknown>;
 }
 
+/** @deprecated pwa-kit/sw を使う。v1.0.0 で消す */
 export interface ClientsLike {
   matchAll(options: { type: "window"; includeUncontrolled: boolean }): Promise<readonly ClientLike[]>;
   openWindow(url: string): Promise<unknown>;
 }
 
-/** 通知の data からタップで開くパス。アプリのパスでなければ "/" */
+/**
+ * 通知の data からタップで開くパス。アプリのパスでなければ "/"
+ * @deprecated pwa-kit/sw を使う。v1.0.0 で消す
+ */
 export function notificationPath(data: unknown, isAppPath: (path: string) => boolean): string {
   const path = data !== null && typeof data === "object" ? (data as { path?: unknown }).path : undefined;
   return typeof path === "string" && isAppPath(path) ? path : "/";
@@ -25,6 +30,7 @@ export function notificationPath(data: unknown, isAppPath: (path: string) => boo
 /**
  * 通知をタップしたとき: 開いているウィンドウがあれば遷移を頼んで前に出し、無ければ開く。
  * PC でタブが複数あるときは、見えているタブを移す
+ * @deprecated pwa-kit/sw を使う。v1.0.0 で消す
  */
 export async function openOrFocus(clients: ClientsLike, path: string): Promise<void> {
   const list = await clients.matchAll({ type: "window", includeUncontrolled: true });

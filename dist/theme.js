@@ -1,26 +1,37 @@
 import { appKey } from "./storage.js";
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export const MODES = [
     { id: "auto", name: "自動" },
     { id: "light", name: "ライト" },
     { id: "dark", name: "ダーク" },
 ];
-/** 先頭が既定（現行のテーマ） */
+/**
+ * 先頭が既定（現行のテーマ）
+ * @deprecated pwa-kit/theme を使う。v1.0.0 で消す
+ */
 export const LIGHT_THEMES = [
     { id: "default-light", name: "標準" },
     { id: "latte", name: "Catppuccin Latte" },
 ];
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export const DARK_THEMES = [
     { id: "default-dark", name: "標準" },
     { id: "frappe", name: "Catppuccin Frappé" },
     { id: "macchiato", name: "Catppuccin Macchiato" },
     { id: "mocha", name: "Catppuccin Mocha" },
 ];
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export const DEFAULT_THEME_PREFS = { mode: "auto", light: "default-light", dark: "default-dark" };
-/** 設定を覚えるキー（`<アプリ名>.theme`） */
+/**
+ * 設定を覚えるキー（`<アプリ名>.theme`）
+ * @deprecated pwa-kit/theme を使う。v1.0.0 で消す
+ */
 export function themeKey(app) {
     return appKey(app, "theme");
 }
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export const DARK_QUERY = "(prefers-color-scheme: dark)";
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export function resolveTheme(prefs, systemDark) {
     const dark = prefs.mode === "dark" || (prefs.mode === "auto" && systemDark);
     return dark ? { id: prefs.dark, scheme: "dark" } : { id: prefs.light, scheme: "light" };
@@ -32,6 +43,7 @@ function pick(list, value, fallback) {
 /**
  * storage は関数で受ける（localStorage を読むだけで例外になるブラウザがあるため）。
  * アプリ名が不正なら投げる（storage の例外と違い、黙って既定にしない）
+ * @deprecated pwa-kit/theme を使う。v1.0.0 で消す
  */
 export function loadThemePrefs(app, storage) {
     const key = themeKey(app);
@@ -48,6 +60,7 @@ export function loadThemePrefs(app, storage) {
         return DEFAULT_THEME_PREFS;
     }
 }
+/** @deprecated pwa-kit/theme を使う。v1.0.0 で消す */
 export function saveThemePrefs(app, storage, prefs) {
     const key = themeKey(app);
     try {
@@ -60,6 +73,7 @@ export function saveThemePrefs(app, storage, prefs) {
 /**
  * 描画の前に <html data-theme> を付ける、index.html の <head> に差し込む小さなスクリプト（読み込み直後に色がちらつかないように）。
  * 決め方は resolveTheme・loadThemePrefs と同じ（テストで全部の組を確かめる）。古いブラウザでも動くよう ES5 で書く
+ * @deprecated pwa-kit/theme を使う。v1.0.0 で消す
  */
 export function themeBootScript(app) {
     const light = JSON.stringify(LIGHT_THEMES.map((t) => t.id));

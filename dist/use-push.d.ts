@@ -1,4 +1,5 @@
 import { type PushStatus, type PushSubscribeRequest } from "./push.ts";
+/** @deprecated pwa-kit/use-push を使う。v1.0.0 で消す */
 export interface PushControl {
     /** 読み込み中は null */
     status: PushStatus | null;
@@ -6,7 +7,10 @@ export interface PushControl {
     enable(): void;
     disable(): void;
 }
-/** アプリの API のうち、通知の購読に使う部分（アプリの API の呼び出しをそのまま渡せる形） */
+/**
+ * アプリの API のうち、通知の購読に使う部分（アプリの API の呼び出しをそのまま渡せる形）
+ * @deprecated pwa-kit/use-push を使う。v1.0.0 で消す
+ */
 export interface PushApi {
     pushConfig(): Promise<{
         vapidPublicKey: string;
@@ -14,4 +18,5 @@ export interface PushApi {
     subscribePush(body: PushSubscribeRequest): Promise<unknown>;
     unsubscribePush(endpoint: string): Promise<unknown>;
 }
+/** @deprecated pwa-kit/use-push を使う。v1.0.0 で消す */
 export declare function usePush(api: PushApi, notify: (text: string) => void): PushControl;

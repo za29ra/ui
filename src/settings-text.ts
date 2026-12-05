@@ -4,9 +4,13 @@
  */
 import type { PushStatus } from "./push.ts";
 
-/** 状態のアイコンの名前。NotifySettings は ui-ico-<名前> で描く */
+/**
+ * 状態のアイコンの名前。NotifySettings は ui-ico-<名前> で描く
+ * @deprecated pwa-kit/settings-text を使う。v1.0.0 で消す
+ */
 export type PushIconName = "alert" | "bell" | "bell-off";
 
+/** @deprecated pwa-kit/settings-text を使う。v1.0.0 で消す */
 export interface PushTextOptions {
   /** アプリの表示名（iOS の「設定」アプリの通知の一覧に出る名前） */
   appName: string;
@@ -14,7 +18,10 @@ export interface PushTextOptions {
   onDetail: string;
 }
 
-/** 状態ごとの見出し・説明・アイコン。説明がアプリ別のものは関数 */
+/**
+ * 状態ごとの見出し・説明・アイコン。説明がアプリ別のものは関数
+ * @deprecated pwa-kit/settings-text を使う。v1.0.0 で消す
+ */
 export const PUSH_STATES: Record<PushStatus, { title: string; detail: string | ((o: PushTextOptions) => string); icon: PushIconName }> = {
   unsupported: { title: "非対応のブラウザです", detail: "このブラウザは Push 通知に対応していません。", icon: "alert" },
   "needs-install": {
@@ -27,6 +34,7 @@ export const PUSH_STATES: Record<PushStatus, { title: string; detail: string | (
   on: { title: "通知を受け取っています", detail: (o) => o.onDetail, icon: "bell" },
 };
 
+/** @deprecated pwa-kit/settings-text を使う。v1.0.0 で消す */
 export function pushStateText(status: PushStatus, options: PushTextOptions): { title: string; detail: string; icon: PushIconName } {
   const s = PUSH_STATES[status];
   return { title: s.title, detail: typeof s.detail === "function" ? s.detail(options) : s.detail, icon: s.icon };

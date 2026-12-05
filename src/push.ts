@@ -2,19 +2,26 @@
  * 通知の購読の状態と、購読の鍵の取り出し。DOM に触る操作は `use-push.ts`
  */
 
-/** サーバーに登録する購読（endpoint と、base64url にした鍵） */
+/**
+ * サーバーに登録する購読（endpoint と、base64url にした鍵）
+ * @deprecated pwa-kit/push を使う。v1.0.0 で消す
+ */
 export interface PushSubscribeRequest {
   endpoint: string;
   keys: { p256dh: string; auth: string };
 }
 
-/** base64url（パディングなし） */
+/**
+ * base64url（パディングなし）
+ * @deprecated pwa-kit/push を使う。v1.0.0 で消す
+ */
 export function b64urlEncode(bytes: Uint8Array): string {
   let bin = "";
   for (const b of bytes) bin += String.fromCharCode(b);
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+/** @deprecated pwa-kit/push を使う。v1.0.0 で消す */
 export function b64urlDecode(s: string): Uint8Array<ArrayBuffer> {
   const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (s.length % 4)) % 4));
   const out = new Uint8Array(bin.length);
@@ -27,9 +34,11 @@ export function b64urlDecode(s: string): Uint8Array<ArrayBuffer> {
  * needs-install: iOS の Safari で、ホーム画面に追加していない（追加したアプリでだけ使える）
  * denied: 通知の権限が拒否されている
  * off / on: この端末は通知を受け取っていない / 受け取っている
+ * @deprecated pwa-kit/push を使う。v1.0.0 で消す
  */
 export type PushStatus = "unsupported" | "needs-install" | "denied" | "off" | "on";
 
+/** @deprecated pwa-kit/push を使う。v1.0.0 で消す */
 export interface PushEnv {
   /** Service Worker・PushManager・Notification がそろっているか。iOS の Safari（ホーム画面に追加する前）では PushManager がない */
   supported: boolean;
@@ -39,6 +48,7 @@ export interface PushEnv {
   subscribed: boolean;
 }
 
+/** @deprecated pwa-kit/push を使う。v1.0.0 で消す */
 export function pushStatus(e: PushEnv): PushStatus {
   if (!e.supported) return e.ios && !e.standalone ? "needs-install" : "unsupported";
   if (e.permission === "denied") return "denied";
@@ -46,12 +56,16 @@ export function pushStatus(e: PushEnv): PushStatus {
   return e.subscribed && e.permission === "granted" ? "on" : "off";
 }
 
-/** PushSubscription のうち使う部分 */
+/**
+ * PushSubscription のうち使う部分
+ * @deprecated pwa-kit/push を使う。v1.0.0 で消す
+ */
 export interface SubscriptionLike {
   endpoint: string;
   getKey(name: "p256dh" | "auth"): ArrayBuffer | null;
 }
 
+/** @deprecated pwa-kit/push を使う。v1.0.0 で消す */
 export function subscribeRequest(sub: SubscriptionLike): PushSubscribeRequest {
   const p256dh = sub.getKey("p256dh");
   const auth = sub.getKey("auth");
@@ -62,6 +76,7 @@ export function subscribeRequest(sub: SubscriptionLike): PushSubscribeRequest {
 /**
  * 購読に使った公開鍵（sub.options.applicationServerKey）が、今のサーバーの公開鍵と同じか。
  * 違えば（VAPID の鍵を入れ替えた）、その購読にはもう届かないので、購読し直す。鍵が読めない（null）ときは同じとみなす
+ * @deprecated pwa-kit/push を使う。v1.0.0 で消す
  */
 export function sameKey(subscribed: ArrayBuffer | ArrayBufferView | null | undefined, current: Uint8Array): boolean {
   if (!subscribed) return true;

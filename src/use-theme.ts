@@ -7,12 +7,14 @@ import { useEffect, useState } from "preact/hooks";
 import type { StorageLike } from "./storage.ts";
 import { DARK_QUERY, loadThemePrefs, resolveTheme, saveThemePrefs, type ResolvedTheme, type ThemePrefs } from "./theme.ts";
 
+/** @deprecated pwa-kit/use-theme を使う。v1.0.0 で消す */
 export interface ThemeState {
   prefs: ThemePrefs;
   resolved: ResolvedTheme;
   change(next: ThemePrefs): void;
 }
 
+/** @deprecated pwa-kit/use-theme を使う。v1.0.0 で消す */
 export function useTheme(app: string, storage: () => StorageLike): ThemeState {
   const [prefs, setPrefs] = useState(() => loadThemePrefs(app, storage));
   const [systemDark, setSystemDark] = useState(() => matchMedia(DARK_QUERY).matches);

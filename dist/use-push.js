@@ -56,6 +56,7 @@ async function disablePush(api) {
     await api.unsubscribePush(sub.endpoint);
     await sub.unsubscribe();
 }
+/** @deprecated pwa-kit/use-push を使う。v1.0.0 で消す */
 export function usePush(api, notify) {
     const [status, setStatus] = useState(null);
     const [busy, setBusy] = useState(false);
